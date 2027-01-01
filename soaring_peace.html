@@ -1,0 +1,4131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A1926" />
+  <title>SOARING PEACE - RENTAL | Coldroom Inventory</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & THEME VARIABLES
+       ===================================================================== */
+    :root {
+      --navy: #0F2537;
+      --navy-deep: #0A1926;
+      --bg-dark: #09131C;
+      --surface-dark: #112130;
+      --surface-variant-dark: #1A3044;
+      --border-dark: #20384D;
+      --outline-dark: #2E4A63;
+      --amber: #D97706;
+      --amber-bright: #F59E0B;
+      --frost-blue: #0284C7;
+      --stock-green: #15803D;
+      --stock-green-bright: #22C55E;
+      --stock-red: #B91C1C;
+      --stock-red-bright: #EF4444;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+
+      /* Active Semantic Tokens (Dark Default) */
+      --bg: var(--bg-dark);
+      --header-bg: var(--navy-deep);
+      --surface: var(--surface-dark);
+      --surface-variant: var(--surface-variant-dark);
+      --border: var(--border-dark);
+      --outline: var(--outline-dark);
+      --text: var(--text-primary);
+      --text-muted: var(--text-secondary);
+      --nav-bg: rgba(10, 25, 38, 0.96);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+      --max-w: 840px;
+      --nav-h: 68px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --tap-min: 48px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #EEF3F8;
+      --header-bg: #0F2537;
+      --surface: #FFFFFF;
+      --surface-variant: #E6EEF6;
+      --border: #CBD5E1;
+      --outline: #94A3B8;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --nav-bg: rgba(255, 255, 255, 0.96);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    /* =====================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .mono, .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--amber-bright);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       3. APP SHELL & LAYOUT
+       ===================================================================== */
+    .app-shell {
+      width: 100%;
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 28px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Header Banner */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: var(--amber-bright);
+      color: #0A1926;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #F1F5F9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: #94A3B8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .status-pill {
+      height: 48px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .status-pill:active {
+      transform: scale(0.97);
+    }
+
+    .status-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-pill.live {
+      background: rgba(21, 128, 61, 0.22);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #4ADE80;
+    }
+    .status-pill.live .dot {
+      background: var(--stock-green-bright);
+      box-shadow: 0 0 8px var(--stock-green-bright);
+    }
+
+    .status-pill.syncing {
+      background: rgba(217, 119, 6, 0.22);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #FBBF24;
+    }
+    .status-pill.syncing .dot {
+      background: var(--amber-bright);
+      animation: pulse 1s infinite ease-in-out;
+    }
+
+    .status-pill.offline {
+      background: rgba(185, 28, 28, 0.22);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+    }
+    .status-pill.offline .dot {
+      background: var(--stock-red-bright);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Main Views */
+    .view-section {
+      padding-top: 14px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .bottom-nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: var(--nav-h);
+    }
+
+    .nav-item {
+      height: 100%;
+      min-height: var(--tap-min);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nav-item.active {
+      color: var(--amber-bright);
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 48px;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--amber-bright);
+    }
+
+    /* =====================================================================
+       4. COMMON COMPONENTS & CARDS
+       ===================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn {
+      min-height: var(--tap-min);
+      padding: 0 18px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-amber {
+      background: var(--amber-bright);
+      color: #0A1926;
+    }
+    .btn-amber:hover:not(:disabled) {
+      background: #FBBF24;
+    }
+
+    .btn-blue {
+      background: var(--frost-blue);
+      color: #FFFFFF;
+    }
+    .btn-blue:hover:not(:disabled) {
+      background: #0369A1;
+    }
+
+    .btn-surface {
+      background: var(--surface-variant);
+      color: var(--text);
+      border: 1px solid var(--outline);
+    }
+    .btn-surface:hover:not(:disabled) {
+      border-color: var(--frost-blue);
+    }
+
+    .btn-danger {
+      background: rgba(185, 28, 28, 0.18);
+      color: var(--stock-red-bright);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(185, 28, 28, 0.3);
+    }
+
+    /* Onboarding Empty State */
+    .onboarding-card {
+      text-align: center;
+      padding: 36px 22px;
+      margin-top: 12px;
+    }
+
+    .onboarding-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--amber-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .onboarding-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .onboarding-card p {
+      color: var(--text-muted);
+      max-width: 440px;
+      margin: 0 auto 22px;
+      font-size: 14px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .kpi-value .unit {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--amber-bright);
+      margin-left: 4px;
+    }
+
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .capacity-track {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-variant);
+      overflow: hidden;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .capacity-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--frost-blue), var(--amber-bright));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .capacity-fill.high {
+      background: linear-gradient(90deg, var(--amber), var(--stock-red-bright));
+    }
+
+    .capacity-meta {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Search Box */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: var(--tap-min);
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 10px 44px 10px 42px;
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--amber-bright);
+      outline: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Filter Chips */
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      min-height: var(--tap-min);
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--amber-bright);
+      border-color: var(--amber-bright);
+      color: #0A1926;
+    }
+
+    /* Section Header with Live Filtered Count */
+    .list-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 2px 10px;
+    }
+    .list-section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+    .list-count-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Container Summary Card */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .container-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease, background 0.15s ease;
+      position: relative;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .container-card:hover {
+      border-color: var(--outline);
+      background: var(--surface-variant);
+    }
+
+    .container-card:active {
+      transform: scale(0.992);
+    }
+
+    .container-card.selected {
+      border-color: var(--amber-bright);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .select-check {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      border: 2px solid var(--outline);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0A1926;
+    }
+
+    .container-card.selected .select-check {
+      background: var(--amber-bright);
+      border-color: var(--amber-bright);
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .code-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .container-code {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--text);
+    }
+
+    .zone-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      background: rgba(2, 132, 199, 0.18);
+      border: 1px solid rgba(2, 132, 199, 0.45);
+      color: #38BDF8;
+    }
+
+    html[data-theme="light"] .zone-badge {
+      color: #0369A1;
+      background: rgba(2, 132, 199, 0.12);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .status-badge.active {
+      background: rgba(21, 128, 61, 0.2);
+      color: var(--stock-green-bright);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    html[data-theme="light"] .status-badge.active {
+      color: var(--stock-green);
+      background: rgba(21, 128, 61, 0.1);
+    }
+
+    .status-badge.cleared {
+      background: rgba(185, 28, 28, 0.2);
+      color: var(--stock-red-bright);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    html[data-theme="light"] .status-badge.cleared {
+      color: var(--stock-red);
+      background: rgba(185, 28, 28, 0.1);
+    }
+
+    .item-desc {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .item-meta .supplier {
+      color: #38BDF8;
+      font-weight: 700;
+    }
+    html[data-theme="light"] .item-meta .supplier {
+      color: #0284C7;
+    }
+
+    .card-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .metric-box .label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .metric-box .val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .metric-box .val .dim {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
+    /* =====================================================================
+       5. TAB 2: SEGMENTED CONTROL, MULTI-SELECT & MOVEMENTS
+       ===================================================================== */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--amber-bright);
+      color: #0A1926;
+    }
+
+    .multiselect-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .multiselect-bar.active-mode {
+      border-color: var(--amber-bright);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .multiselect-trigger {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .ms-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .ms-count {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--amber-bright);
+      padding-left: 4px;
+    }
+
+    .ms-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .movement-filter {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mov-filter-btn {
+      min-height: var(--tap-min);
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .mov-filter-btn.in.active {
+      background: var(--stock-green);
+      border-color: var(--stock-green-bright);
+      color: #FFFFFF;
+    }
+
+    .mov-filter-btn.out.active {
+      background: var(--stock-red);
+      border-color: var(--stock-red-bright);
+      color: #FFFFFF;
+    }
+
+    .movement-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .movement-card:hover {
+      border-color: var(--outline);
+      background: var(--surface-variant);
+    }
+
+    .mov-left {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mov-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .mov-badge {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .mov-badge.in {
+      background: rgba(21, 128, 61, 0.22);
+      color: var(--stock-green-bright);
+    }
+    .mov-badge.out {
+      background: rgba(185, 28, 28, 0.22);
+      color: var(--stock-red-bright);
+    }
+
+    .mov-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mov-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .mov-qty {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .mov-qty.in { color: var(--stock-green-bright); }
+    .mov-qty.out { color: var(--stock-red-bright); }
+    html[data-theme="light"] .mov-qty.in { color: var(--stock-green); }
+    html[data-theme="light"] .mov-qty.out { color: var(--stock-red); }
+
+    .mov-plt {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       6. DETAIL VIEW: STOCK CARD LEDGER
+       ===================================================================== */
+    .detail-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg);
+      overflow-y: auto;
+      padding-bottom: 96px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .detail-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 65;
+      background: var(--header-bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .detail-topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .detail-back-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .detail-title {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+      font-weight: 800;
+      color: #F1F5F9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .detail-subtitle {
+      font-size: 11px;
+      color: #94A3B8;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .tag-chip {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .tag-chip.zone {
+      border-color: rgba(2, 132, 199, 0.5);
+      color: #38BDF8;
+    }
+    html[data-theme="light"] .tag-chip.zone {
+      color: #0369A1;
+    }
+
+    .detail-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .detail-metric {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .detail-metric .label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-metric .big {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .detail-metric .sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+
+    .ledger-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 10px;
+    }
+
+    .ledger-header h3 {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ledger-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .ledger-row.in {
+      border-left-color: var(--stock-green-bright);
+    }
+    .ledger-row.out {
+      border-left-color: var(--stock-red-bright);
+    }
+
+    .ledger-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ledger-type {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .ledger-type.in { color: var(--stock-green-bright); }
+    .ledger-type.out { color: var(--stock-red-bright); }
+    html[data-theme="light"] .ledger-type.in { color: var(--stock-green); }
+    html[data-theme="light"] .ledger-type.out { color: var(--stock-red); }
+
+    .ledger-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ledger-delta {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .ledger-delta.in { color: var(--stock-green-bright); }
+    .ledger-delta.out { color: var(--stock-red-bright); }
+    html[data-theme="light"] .ledger-delta.in { color: var(--stock-green); }
+    html[data-theme="light"] .ledger-delta.out { color: var(--stock-red); }
+
+    .ledger-delta .plt {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .ledger-bal {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber-bright);
+      margin-bottom: 4px;
+    }
+    html[data-theme="light"] .ledger-bal {
+      color: var(--amber);
+    }
+
+    .ledger-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Floating Copy Text Button */
+    .fab-copy {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      z-index: 70;
+      min-height: 52px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      background: var(--amber-bright);
+      color: #0A1926;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-md);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .fab-copy.fab-hidden {
+      opacity: 0;
+      transform: scale(0.84) translateY(16px);
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       7. TAB 3: SYNC
+       ===================================================================== */
+    .sync-status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .sync-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .sync-stat .label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .sync-stat .val {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .url-input {
+      width: 100%;
+      min-height: var(--tap-min);
+      background: var(--bg);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+      margin: 10px 0;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-row .btn {
+      flex: 1;
+      min-width: 96px;
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber-bright);
+      margin-bottom: 8px;
+    }
+
+    .error-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(185, 28, 28, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+      font-size: 13px;
+    }
+    html[data-theme="light"] .error-banner {
+      color: #991B1B;
+    }
+
+    /* =====================================================================
+       8. MODALS & TOAST
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-head h3 {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .code-pre {
+      background: #060D14;
+      color: #E2E8F0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .modal-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + 20px);
+      transform: translateX(-50%) translateY(20px);
+      z-index: 120;
+      background: #0F2537;
+      color: #F1F5F9;
+      border: 1px solid var(--amber-bright);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-inline {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    /* =====================================================================
+       8B. MICRO-ANIMATIONS (Theme Reveal, Liquid Fill, Glide Pill, Shared Element)
+       ===================================================================== */
+    /* 1. Circular View Transition for Theme Switching */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
+
+    /* 2. Liquid Fill Animation on Syncing Pill */
+    #header-status-pill {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      --sync-pct: 0%;
+    }
+    #header-status-pill .dot,
+    #header-status-pill #header-status-text {
+      position: relative;
+      z-index: 2;
+    }
+    .pill-liquid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+    #header-status-pill.syncing .pill-liquid {
+      opacity: 1;
+    }
+    .pill-liquid-fill {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: var(--sync-pct, 35%);
+      min-height: 22%;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.52) 0%, rgba(217, 119, 6, 0.72) 100%);
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pill-liquid-fill::before,
+    .pill-liquid-fill::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      width: 240px;
+      height: 240px;
+      border-radius: 41%;
+      top: -232px;
+      transform: translateX(-50%) rotate(0deg);
+      pointer-events: none;
+    }
+    .pill-liquid-fill::before {
+      background: rgba(10, 25, 38, 0.58);
+      animation: pillWaveSpin 3.2s linear infinite;
+    }
+    .pill-liquid-fill::after {
+      background: rgba(10, 25, 38, 0.34);
+      border-radius: 45%;
+      top: -234px;
+      animation: pillWaveSpin 4.6s linear infinite reverse;
+    }
+    #header-status-pill.syncing #header-status-text {
+      color: #FFFBEB;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+    @keyframes pillWaveSpin {
+      0% { transform: translateX(-50%) rotate(0deg); }
+      100% { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    /* 3. Tap Pill Glide Animation on Filter Chips */
+    .chips-row {
+      position: relative;
+      align-items: center;
+    }
+    .chip-glider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: var(--tap-min);
+      border-radius: var(--radius-pill);
+      background: var(--amber-bright);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.32);
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.18s ease;
+    }
+    #tab-summary .chip {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      border-color: var(--border);
+      transition: color 0.24s ease, border-color 0.24s ease;
+    }
+    #tab-summary .chip:not(.active) {
+      background: var(--surface);
+    }
+    #tab-summary .chip.active {
+      background: transparent !important;
+      border-color: transparent !important;
+      color: #0A1926 !important;
+    }
+
+    /* 4. Shared Element Transition Shell & Detail Content Entrance */
+    .se-transition-shell {
+      position: fixed;
+      z-index: 80;
+      background: var(--surface);
+      border: 1px solid var(--amber-bright);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
+      pointer-events: none;
+      will-change: transform, width, height, top, left, border-radius, opacity;
+      overflow: hidden;
+    }
+    .detail-overlay.se-entering #detail-body,
+    .detail-overlay.se-entering .detail-topbar {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    #detail-body,
+    .detail-topbar {
+      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .detail-overlay.se-ready #detail-body,
+    .detail-overlay.se-ready .detail-topbar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pill-liquid-fill::before,
+      .pill-liquid-fill::after { animation: none; }
+      .chip-glider,
+      .pill-liquid-fill,
+      #detail-body,
+      .detail-topbar { transition-duration: 0.01ms !important; }
+    }
+
+    /* =====================================================================
+       9. PRINT A4 STOCK CARD STYLES (@media print)
+       ===================================================================== */
+    #print-area {
+      display: none;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+      }
+
+      .app-shell, .detail-overlay, .bottom-nav, .modal-backdrop, .toast, .fab-copy {
+        display: none !important;
+      }
+
+      #print-area {
+        display: block !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+
+      .print-page {
+        width: 100%;
+        page-break-after: always;
+        break-after: page;
+        box-sizing: border-box;
+        font-size: 10.5px;
+        color: #000000;
+      }
+
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid #000;
+        padding-bottom: 4px;
+        margin-bottom: 6px;
+      }
+
+      .print-title {
+        font-size: 16px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+      }
+
+      .print-page-num {
+        font-size: 10.5px;
+        font-weight: 700;
+      }
+
+      .print-section-bar {
+        background: #E5E7EB;
+        border: 1px solid #000;
+        border-bottom: none;
+        padding: 3px 6px;
+        font-weight: 800;
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-top: 6px;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      .print-table th,
+      .print-table td {
+        border: 1px solid #000;
+        padding: 3px 5px;
+        font-size: 10px;
+        vertical-align: middle;
+        word-wrap: break-word;
+      }
+
+      .print-table th {
+        background: #F3F4F6;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .print-table .lbl {
+        background: #F3F4F6;
+        font-weight: 700;
+        font-size: 9.5px;
+      }
+
+      .print-table .num-cell {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .print-table .center {
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .print-ledger-row td {
+        height: 22px;
+        font-size: 10px;
+        padding: 2px 4px;
+      }
+
+      .print-ledger-row.opening td {
+        background: #F9FAFB;
+        font-weight: 700;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .detail-metrics-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 6px;
+      }
+      .detail-metric .big {
+        font-size: 17px;
+      }
+      .kpi-value {
+        font-size: 23px;
+      }
+      .brand-title {
+        font-size: 14px;
+      }
+      .status-pill {
+        padding: 0 9px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER BANNER -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <line x1="12" y1="2" x2="12" y2="22"></line>
+              <path d="m20 16-4-4 4-4"></path>
+              <path d="m4 8 4 4-4 4"></path>
+              <path d="m16 4-4 4-4-4"></path>
+              <path d="m8 20 4-4 4 4"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title" id="header-title">SOARING PEACE - RENTAL</div>
+            <div class="brand-subtitle" id="header-subtitle">SC Pandamaran Coldroom Storage</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="theme-btn" id="theme-toggle" title="Toggle Light / Dark Mode" aria-label="Toggle theme">
+            <svg id="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="theme-icon-moon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button type="button" class="status-pill offline" id="header-status-pill" aria-label="Sync status">
+            <span class="pill-liquid" aria-hidden="true"><span class="pill-liquid-fill"></span></span>
+            <span class="dot"></span>
+            <span id="header-status-text">Offline / Not Synced</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+      <!-- TAB 1: SUMMARY -->
+      <section id="tab-summary" class="view-section">
+        <div id="summary-onboarding" class="card onboarding-card">
+          <div class="onboarding-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <path d="M3 9h18M9 21V9"></path>
+            </svg>
+          </div>
+          <h2>No Google Sheet Data Loaded</h2>
+          <p>This app runs in <strong>View-Only Mode</strong> with no dummy data. Open the <strong>Sync</strong> tab to verify your Google Apps Script Web App URL and tap <strong>Sync Now</strong> to load live inventory.</p>
+          <button type="button" class="btn btn-amber" id="go-sync-from-summary">Go to Google Sheets Sync</button>
+        </div>
+
+        <div id="summary-content" class="hidden">
+          <div class="kpi-grid">
+            <div class="kpi-card full">
+              <div class="kpi-label">
+                <span>Total Pallets Stored</span>
+                <span class="mono" id="kpi-capacity-label">Capacity: 350 PLT</span>
+              </div>
+              <div class="kpi-value mono"><span id="kpi-pallets">0</span><span class="unit">PLT</span></div>
+              <div class="capacity-track">
+                <div class="capacity-fill" id="kpi-capacity-bar"></div>
+              </div>
+              <div class="capacity-meta">
+                <span id="kpi-capacity-pct" class="mono">0% Full</span>
+                <span id="kpi-remaining-space" class="mono">Remaining Space: 350 PLT</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Active Containers</div>
+              <div class="kpi-value mono" id="kpi-active-containers">0</div>
+              <div class="kpi-sub" id="kpi-total-cards">0 stock cards total</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Bags / Bdl Stored</div>
+              <div class="kpi-value mono" id="kpi-total-bags">0</div>
+              <div class="kpi-sub">Active balance qty</div>
+            </div>
+          </div>
+
+          <div class="search-wrap">
+            <span class="search-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            </span>
+            <input type="search" id="summary-search" class="search-input" placeholder="Search container no, item, supplier, or coldroom..." autocomplete="off" />
+            <button type="button" class="search-clear hidden" id="summary-search-clear" aria-label="Clear search">✕</button>
+          </div>
+
+          <div class="chips-row" id="summary-chips-row" role="tablist" aria-label="Filter containers">
+            <div class="chip-glider" id="chip-glider" aria-hidden="true"></div>
+            <button type="button" class="chip active" data-filter="active" id="chip-active">Active Stock Only (0)</button>
+            <button type="button" class="chip" data-filter="cleared" id="chip-cleared">Cleared / Out (0)</button>
+            <button type="button" class="chip" data-filter="all" id="chip-all">All Containers (0)</button>
+          </div>
+
+          <div class="list-section-header">
+            <span class="list-section-title">Container Stock Balance Summary</span>
+            <span class="list-count-badge" id="summary-filtered-count">0 stock cards</span>
+          </div>
+
+          <div id="summary-list" class="cards-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: STOCK CARDS & RECENT MOVEMENTS -->
+      <section id="tab-cards" class="view-section hidden">
+        <div id="cards-onboarding" class="card onboarding-card hidden">
+          <h2>No Google Sheet Data Loaded</h2>
+          <p>Please sync data from the <strong>Sync</strong> tab first to view the Stock Cards directory and Recent Movements.</p>
+          <button type="button" class="btn btn-amber" id="go-sync-from-cards">Go to Google Sheets Sync</button>
+        </div>
+
+        <div id="cards-content">
+          <div class="segmented" role="tablist">
+            <button type="button" class="seg-btn active" id="seg-cards">Stock Cards</button>
+            <button type="button" class="seg-btn" id="seg-movements">Recent Movements</button>
+          </div>
+
+          <!-- Sub-view: Stock Cards Directory -->
+          <div id="subview-cards">
+            <div class="search-wrap">
+              <span class="search-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+              </span>
+              <input type="search" id="cards-search" class="search-input" placeholder="Container No / item / coldroom..." autocomplete="off" />
+              <button type="button" class="search-clear hidden" id="cards-search-clear" aria-label="Clear search">✕</button>
+            </div>
+
+            <div class="multiselect-bar" id="multiselect-bar">
+              <button type="button" class="multiselect-trigger" id="ms-enter-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="6" height="6" rx="1"></rect><path d="m3 17 2 2 4-4"></path><path d="M13 6h8M13 12h8M13 18h8"></path></svg>
+                <span>Multiple Stock Card Selection</span>
+              </button>
+              <div class="ms-actions hidden" id="ms-actions">
+                <span class="ms-count" id="ms-count">0 selected</span>
+                <div class="ms-btn-group">
+                  <button type="button" class="btn btn-surface" id="ms-toggle-all">Select All</button>
+                  <button type="button" class="btn btn-amber" id="ms-print-btn" disabled>Print PDF</button>
+                  <button type="button" class="btn btn-surface" id="ms-close-btn" aria-label="Close multi-select">✕</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="list-section-header">
+              <span class="list-section-title">Stock Cards Directory</span>
+              <span class="list-count-badge" id="cards-filtered-count">0 stock cards</span>
+            </div>
+
+            <div id="cards-list" class="cards-list"></div>
+          </div>
+
+          <!-- Sub-view: Recent Movements -->
+          <div id="subview-movements" class="hidden">
+            <div class="movement-filter">
+              <button type="button" class="mov-filter-btn in" id="mov-filter-in">IN (0)</button>
+              <button type="button" class="mov-filter-btn out active" id="mov-filter-out">OUT (0)</button>
+            </div>
+            <div id="movements-list" class="cards-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SYNC -->
+      <section id="tab-sync" class="view-section hidden">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <h2 style="font-size:17px;font-weight:800;">Google Sheets Sync Status</h2>
+              <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">Read-only connection via Google Apps Script Web App API</p>
+            </div>
+            <span class="status-badge cleared" id="sync-card-badge">• OFFLINE</span>
+          </div>
+
+          <div class="sync-status-grid">
+            <div class="sync-stat">
+              <div class="label">Network Status</div>
+              <div class="val" id="sync-network-val">Checking...</div>
+            </div>
+            <div class="sync-stat">
+              <div class="label">Last Synced</div>
+              <div class="val" id="sync-last-time" style="font-size:12px;">Never</div>
+            </div>
+            <div class="sync-stat">
+              <div class="label">Stock Cards Cached</div>
+              <div class="val" id="sync-cards-count">0</div>
+            </div>
+            <div class="sync-stat">
+              <div class="label">Ledger Records</div>
+              <div class="val" id="sync-ledger-count">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <h3 style="font-size:15px;font-weight:800;">Sync Inventory</h3>
+
+          <button type="button" class="btn btn-amber" id="btn-sync-now" style="width:100%;margin-top:10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+            <span>Sync Now</span>
+          </button>
+
+          <div class="progress-wrap hidden" id="sync-progress-wrap">
+            <div class="progress-text" id="sync-progress-text">Connecting to Google Sheets...</div>
+            <div class="capacity-track" style="margin-top:0;">
+              <div class="capacity-fill" id="sync-progress-bar" style="width:10%;"></div>
+            </div>
+          </div>
+
+          <div class="error-banner hidden" id="sync-error-banner"></div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Tools & Cache</h3>
+          <div class="btn-row">
+            <button type="button" class="btn btn-danger" id="btn-clear-cache">Clear Local Cache</button>
+          </div>
+          <details style="margin-top:12px;">
+            <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--text-muted);padding:6px 0;">API Payload Diagnostic (Inspect JSON Keys)</summary>
+            <pre class="code-pre" id="sync-diag-tabs" style="margin-top:8px;">No sync log yet.</pre>
+            <pre class="code-pre" id="sync-diag-detail" style="margin-top:8px;">No stockcard log yet.</pre>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR (3 TABS ONLY - VIEW ONLY) -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-item active" data-tab="summary" id="nav-summary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+          <span>Summary</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="cards" id="nav-cards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line></svg>
+          <span>Stock Cards</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="sync" id="nav-sync">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+          <span>Sync</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- DETAIL VIEW: STOCK CARD LEDGER -->
+  <div id="detail-overlay" class="detail-overlay hidden" role="dialog" aria-modal="true" aria-label="Stock Card Ledger">
+    <div class="detail-topbar">
+      <div class="detail-topbar-inner">
+        <div class="detail-back-group">
+          <button type="button" class="back-btn" id="detail-back-btn" aria-label="Back">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+          </button>
+          <div style="min-width:0;">
+            <div class="detail-title" id="detail-container-code">-</div>
+            <div class="detail-subtitle">Coldroom Stock Card Ledger</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-amber" id="detail-print-btn">Print PDF</button>
+      </div>
+    </div>
+
+    <div class="container" style="padding-top:14px;" id="detail-body"></div>
+
+    <button type="button" class="fab-copy" id="fab-copy-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      <span>Copy Text</span>
+    </button>
+  </div>
+
+  <!-- MODAL: A4 PRINT PDF PREVIEW -->
+  <div id="modal-print-preview" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Print PDF Preview">
+    <div class="modal-box" style="max-width:860px;max-height:92vh;">
+      <div class="modal-head">
+        <h3 id="print-preview-title">PDM RENTAL - SOARING PEACE (A4 Preview)</h3>
+        <button type="button" class="btn btn-surface" id="modal-print-close" style="min-width:48px;padding:0;">✕</button>
+      </div>
+      <div class="modal-body" style="background:#525659;padding:14px;">
+        <div id="print-preview-content" style="background:#FFFFFF;color:#000000;padding:14px;border-radius:4px;max-width:794px;margin:0 auto;box-shadow:0 6px 24px rgba(0,0,0,0.45);overflow-x:auto;"></div>
+      </div>
+      <div class="modal-foot" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-surface" id="modal-print-download">Download HTML Sheet</button>
+        <button type="button" class="btn btn-blue" id="modal-print-popup">Open Print Window</button>
+        <button type="button" class="btn btn-amber" id="modal-print-now">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CLEAR CACHE CONFIRM -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Confirm Clear Cache">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <h3>Clear Local Cache?</h3>
+        <button type="button" class="btn btn-surface" id="modal-confirm-close" style="min-width:48px;padding:0;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:14px;color:var(--text);">All Stock Card data cached in your browser will be cleared. You can reload it from Google Sheets anytime by tapping <strong>Sync Now</strong>.</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-surface" id="modal-confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="modal-confirm-yes">Clear Cache</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- PRINT A4 AREA -->
+  <div id="print-area"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ===================================================================
+         1. CONFIGURATION & CONSTANTS
+         =================================================================== */
+      const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyrbEwAq19ZGvFB_4RhxL_FYKcfXf13lJqKpOqndzFa4kr_R6fiG5iMGIAm6Dl_IsUU/exec';
+      const COLDROOM_CAPACITY_PLT = 950;
+      const STORAGE_KEYS = {
+        URL: 'sp_rental_webapp_url_v1',
+        THEME: 'sp_rental_theme_v1',
+        CACHE_META: 'sp_rental_cache_meta_v1',
+        CACHE_DATA: 'sp_rental_cache_data_v1'
+      };
+      const IDB_NAME = 'SoaringPeaceColdroomDB';
+      const IDB_STORE = 'inventoryCache';
+      const IDB_KEY = 'snapshot_v1';
+      const SYNC_LIMIT = 35;
+      const SYNC_MAX_PAGES = 50;
+      const SYNC_TIMEOUT_MS = 120000;
+      const PRINT_ROWS_PER_PAGE = 23;
+
+      const REFERENCE_CODE_GS = `/**
+ * Read-Only Google Apps Script API — SOARING PEACE - RENTAL
+ * Deploy as Web App: Execute as "Me", Who has access: "Anyone"
+ */
+function doGet(e) {
+  const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'tabs';
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (action === 'tabs') {
+    const offset = Math.max(0, parseInt((e.parameter && e.parameter.offset) || '0', 10));
+    const limit = Math.min(50, Math.max(1, parseInt((e.parameter && e.parameter.limit) || '35', 10)));
+    const allTabs = getStockCardTabs_(ss);
+    const slice = allTabs.slice(offset, offset + limit).map(sh => parseStockCardSheet_(sh));
+    return jsonOut_({
+      ok: true,
+      offset,
+      limit,
+      total: allTabs.length,
+      hasMore: offset + limit < allTabs.length,
+      tabs: slice
+    });
+  }
+  if (action === 'stockcard') {
+    const target = String((e.parameter && e.parameter.containerNo) || '').trim();
+    const sh = ss.getSheetByName(target);
+    if (!sh) return jsonOut_({ ok: false, error: 'Sheet not found: ' + target });
+    return jsonOut_({ ok: true, stockCard: parseStockCardSheet_(sh) });
+  }
+  return jsonOut_({ ok: false, error: 'Unknown action: ' + action });
+}
+
+function jsonOut_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+      /* ===================================================================
+         2. APPLICATION STATE
+         =================================================================== */
+      const state = {
+        activeTab: 'summary', // summary | cards | sync
+        cardsSubView: 'cards', // cards | movements
+        summaryFilter: 'active', // active | cleared | all
+        summaryQuery: '',
+        cardsQuery: '',
+        movementType: 'OUT', // IN | OUT (default OUT)
+        multiSelectMode: false,
+        selectedIds: new Set(),
+        webAppUrl: DEFAULT_APPS_SCRIPT_URL,
+        syncing: false,
+        lastSyncedAt: null,
+        stockCards: [],
+        recentMovements: [],
+        detailContainerNo: null
+      };
+
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const MONTHS_UPPER = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const DAYS_UPPER = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+      /* ===================================================================
+         3. SAFE STORAGE (IndexedDB + localStorage Fallback)
+         =================================================================== */
+      function safeGetLS(key) {
+        try { return localStorage.getItem(key); } catch (_) { return null; }
+      }
+      function safeSetLS(key, value) {
+        try { localStorage.setItem(key, value); } catch (_) {}
+      }
+      function safeRemoveLS(key) {
+        try { localStorage.removeItem(key); } catch (_) {}
+      }
+
+      function openIDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error('IDB error'));
+        });
+      }
+
+      async function saveCache(payload) {
+        const serialized = JSON.stringify(payload);
+        try {
+          const db = await openIDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(serialized, IDB_KEY);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+          safeRemoveLS(STORAGE_KEYS.CACHE_DATA);
+        } catch (_) {
+          safeSetLS(STORAGE_KEYS.CACHE_DATA, serialized);
+        }
+        safeSetLS(STORAGE_KEYS.CACHE_META, JSON.stringify({
+          lastSyncedAt: payload.lastSyncedAt,
+          count: payload.stockCards.length
+        }));
+      }
+
+      async function loadCache() {
+        let raw = null;
+        try {
+          const db = await openIDB();
+          raw = await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          db.close();
+        } catch (_) {
+          raw = null;
+        }
+        if (!raw) raw = safeGetLS(STORAGE_KEYS.CACHE_DATA);
+        if (!raw) return null;
+        try { return JSON.parse(raw); } catch (_) { return null; }
+      }
+
+      async function clearCache() {
+        try {
+          const db = await openIDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).delete(IDB_KEY);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+        } catch (_) {}
+        safeRemoveLS(STORAGE_KEYS.CACHE_DATA);
+        safeRemoveLS(STORAGE_KEYS.CACHE_META);
+      }
+
+      /* ===================================================================
+         4. SANITIZATION & FORMATTING HELPERS
+         =================================================================== */
+      function escapeHtml(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function toNum(v, fallback = 0) {
+        if (typeof v === 'number' && Number.isFinite(v)) return v;
+        if (v == null || v === '') return fallback;
+        const cleaned = String(v).replace(/,/g, '').replace(/[^\d.-]/g, '');
+        const n = parseFloat(cleaned);
+        return Number.isFinite(n) ? n : fallback;
+      }
+
+      function fmtInt(n) {
+        return Math.round(toNum(n, 0)).toLocaleString('en-US');
+      }
+
+      function fmtWeight(raw) {
+        if (raw == null || raw === '') return '';
+        const s = String(raw).trim();
+        const m = s.match(/(\d+(?:\.\d+)?)/);
+        if (!m) return s;
+        const num = parseFloat(m[1]);
+        if (!Number.isFinite(num)) return s;
+        const cleanNum = Number.isInteger(num) ? String(num) : String(num).replace(/\.0+$/, '');
+        return `${cleanNum} KG`;
+      }
+
+      function fmtWeightCompact(raw) {
+        const w = fmtWeight(raw);
+        return w ? w.replace(/\s+KG$/i, 'KG') : '';
+      }
+
+      function formatItemWithWeight(card) {
+        const base = String((card && card.description) || '-').trim();
+        if (!card || !card.packaging) return base;
+        if (/\d+(?:\.\d+)?\s*KG\b/i.test(base)) return base;
+        const wtCompact = fmtWeightCompact(card.packaging);
+        return wtCompact ? `${base} ${wtCompact}` : base;
+      }
+
+      function getBaseContainerAndIndex(containerNo) {
+        const raw = String(containerNo || '').trim().toUpperCase();
+        const m = raw.match(/^(.*?)(?:\s*\(\s*(\d+)\s*\))?$/);
+        const stripped = (m ? m[1] : raw).trim();
+        const tabIndex = m && m[2] != null ? parseInt(m[2], 10) : 0;
+        const isoMatch = stripped.match(/^([A-Z]{4})\s*(\d{7})$/);
+        const physicalKey = isoMatch ? `${isoMatch[1]} ${isoMatch[2]}` : stripped;
+        return { physicalKey, tabIndex, stripped };
+      }
+
+      function parseFlexibleDate(val) {
+        if (!val && val !== 0) return null;
+        if (val instanceof Date && !isNaN(val.getTime())) return val;
+        if (typeof val === 'number' && Number.isFinite(val)) {
+          // Handle epoch ms vs seconds vs Excel serial
+          if (val > 1e12) return new Date(val);
+          if (val > 1e9) return new Date(val * 1000);
+          if (val > 20000 && val < 80000) {
+            return new Date(Math.round((val - 25569) * 86400 * 1000));
+          }
+        }
+        const s = String(val).trim();
+        if (!s) return null;
+        // dd/MM/yyyy or dd-MM-yyyy with optional time
+        let m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})(?:[\sT,]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?/i);
+        if (m) {
+          const day = parseInt(m[1], 10);
+          const mon = parseInt(m[2], 10) - 1;
+          const yr = parseInt(m[3], 10);
+          let hr = m[4] ? parseInt(m[4], 10) : 0;
+          const min = m[5] ? parseInt(m[5], 10) : 0;
+          const sec = m[6] ? parseInt(m[6], 10) : 0;
+          const ap = (m[7] || '').toUpperCase();
+          if (ap === 'PM' && hr < 12) hr += 12;
+          if (ap === 'AM' && hr === 12) hr = 0;
+          const d = new Date(yr, mon, day, hr, min, sec);
+          return isNaN(d.getTime()) ? null : d;
+        }
+        // dd-MMM-yyyy or dd MMM yyyy
+        m = s.match(/^(\d{1,2})[\s\-]([A-Za-z]{3,})[\s\-](\d{2,4})(?:[\sT•,]+(\d{1,2}):(\d{2})(?:\s*(AM|PM))?)?/i);
+        if (m) {
+          const day = parseInt(m[1], 10);
+          const monIdx = MONTHS_UPPER.indexOf(m[2].slice(0, 3).toUpperCase());
+          let yr = parseInt(m[3], 10);
+          if (yr < 100) yr += 2000;
+          let hr = m[4] ? parseInt(m[4], 10) : 0;
+          const min = m[5] ? parseInt(m[5], 10) : 0;
+          const ap = (m[6] || '').toUpperCase();
+          if (ap === 'PM' && hr < 12) hr += 12;
+          if (ap === 'AM' && hr === 12) hr = 0;
+          if (monIdx >= 0) {
+            const d = new Date(yr, monIdx, day, hr, min, 0);
+            return isNaN(d.getTime()) ? null : d;
+          }
+        }
+        const parsed = new Date(s);
+        return isNaN(parsed.getTime()) ? null : parsed;
+      }
+
+      function fmtDateShort(d) {
+        const dt = parseFlexibleDate(d);
+        if (!dt) return '-';
+        const dd = String(dt.getDate()).padStart(2, '0');
+        return `${dd}-${MONTHS_SHORT[dt.getMonth()]}-${dt.getFullYear()}`;
+      }
+
+      function fmtDateSlash(d) {
+        const dt = parseFlexibleDate(d);
+        if (!dt) return '-';
+        const dd = String(dt.getDate()).padStart(2, '0');
+        const mm = String(dt.getMonth() + 1).padStart(2, '0');
+        return `${dd}/${mm}/${dt.getFullYear()}`;
+      }
+
+      function fmtDateTimeDisplay(d) {
+        const dt = parseFlexibleDate(d);
+        if (!dt) return '-';
+        const dd = String(dt.getDate()).padStart(2, '0');
+        const mmm = MONTHS_SHORT[dt.getMonth()];
+        const yyyy = dt.getFullYear();
+        let hr = dt.getHours();
+        const mm = dt.getMinutes();
+        if (hr === 0 && mm === 0) {
+          return `${dd} ${mmm} ${yyyy}`;
+        }
+        const ap = hr >= 12 ? 'PM' : 'AM';
+        hr = hr % 12 || 12;
+        return `${dd} ${mmm} ${yyyy} • ${String(hr).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${ap}`;
+      }
+
+      function fmtTime12(d, compact = false) {
+        const dt = parseFlexibleDate(d);
+        if (!dt) return '';
+        let hr = dt.getHours();
+        const ap = hr >= 12 ? 'PM' : 'AM';
+        hr = hr % 12 || 12;
+        const mm = String(dt.getMinutes()).padStart(2, '0');
+        return compact ? `${String(hr).padStart(2, '0')}:${mm}${ap}` : `${String(hr).padStart(2, '0')}:${mm} ${ap}`;
+      }
+
+      function fmtDayKey(d) {
+        const dt = parseFlexibleDate(d);
+        if (!dt) return '';
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      }
+
+      function fmtDayName(d) {
+        const dt = parseFlexibleDate(d);
+        if (!dt) return '-';
+        return DAYS_UPPER[dt.getDay()];
+      }
+
+      /* ===================================================================
+         5. DATA NORMALIZATION & CHRONOLOGICAL LEDGER ENGINE
+         =================================================================== */
+      const TX_ARRAY_KEYS = [
+        'transactions', 'ledger', 'movements', 'history', 'entries', 'records',
+        'rows', 'stockOuts', 'stockOut', 'stockOutRecords', 'stockOutRows',
+        'outRecords', 'logs', 'txs', 'txList', 'ledgerRows', 'ledgerEntries',
+        'stockMovements', 'recentMovements', 'stockCardRows', 'outHistory',
+        'inHistory', 'details', 'items'
+      ];
+
+      function extractTransactionsArray(obj) {
+        if (!obj || typeof obj !== 'object') return [];
+        for (const key of TX_ARRAY_KEYS) {
+          if (Array.isArray(obj[key]) && obj[key].length > 0) {
+            return obj[key];
+          }
+        }
+        // Heuristic fallback: find any array whose first object looks like a transaction row
+        for (const [k, v] of Object.entries(obj)) {
+          if (!Array.isArray(v) || v.length === 0) continue;
+          const lowerK = k.toLowerCase();
+          if (lowerK.includes('tier') || lowerK.includes('palletgroup') || lowerK === 'tabs' || lowerK === 'stockcards' || lowerK === 'containers') continue;
+          const first = v[0];
+          if (first && typeof first === 'object' && !Array.isArray(first)) {
+            const keys = Object.keys(first).map(x => x.toLowerCase());
+            const hasDate = keys.some(x => x.includes('date') || x.includes('time') || x.includes('timestamp'));
+            const hasQty = keys.some(x => x.includes('qty') || x.includes('quantity') || x.includes('bag') || x.includes('out') || x.includes('in') || x.includes('lorry') || x.includes('vehicle'));
+            if (hasDate || hasQty) return v;
+          }
+        }
+        return [];
+      }
+
+      function normalizeTransaction(raw, fallbackIdx = 0) {
+        if (!raw || typeof raw !== 'object') return null;
+        const typeRaw = String(raw.type || raw.transactionType || raw.txType || raw.action || raw.movementType || '').toUpperCase();
+        const vehStr = String(raw.vehicleNo || raw.lorryNo || raw.lorry || raw.vehicle || raw.truckNo || raw.driver || '').trim();
+        const remStr = String(raw.remark || raw.remarks || raw.note || raw.notes || '').trim();
+        const movIdStr = String(raw.movementId || raw.id || '').toUpperCase();
+        const isInitial = Boolean(
+          raw.isInitial ||
+          raw.isOpening ||
+          movIdStr.endsWith('-IN') ||
+          typeRaw.includes('INITIAL') ||
+          typeRaw.includes('OPENING') ||
+          vehStr.toUpperCase() === 'OPENING' ||
+          (vehStr.toUpperCase() === 'STOCK IN' && !movIdStr.includes('-ADD-')) ||
+          remStr.toLowerCase().includes('initial stock in')
+        );
+        const hasOutQty = raw.qtyOut != null || raw.outQty != null || raw.stockOut != null || raw.stockOutQty != null || raw.totalStockOut != null;
+        const hasInQty = raw.qtyIn != null || raw.inQty != null || raw.stockIn != null || raw.stockInQty != null || raw.totalStockIn != null;
+        const isIn = isInitial ||
+          typeRaw.includes('IN') ||
+          typeRaw === 'STOCK_IN' ||
+          typeRaw === 'ADD' ||
+          (hasInQty && !hasOutQty && toNum(raw.qtyIn ?? raw.inQty ?? raw.stockIn ?? raw.stockInQty ?? raw.totalStockIn, 0) > 0);
+        const rawQty = raw.quantityBags ?? raw.qty ?? raw.quantity ?? raw.qtyChange ?? raw.qtyDelta ?? raw.deltaQty ?? raw.delta ?? raw.change ??
+          raw.totalStockOut ?? raw.totalStockIn ?? raw.totalOut ?? raw.totalIn ??
+          raw.stockOut ?? raw.stockIn ?? raw.stockOutQty ?? raw.stockInQty ??
+          raw.qtyOut ?? raw.qtyIn ?? raw.outQty ?? raw.inQty ??
+          raw.bagsOut ?? raw.bagsIn ?? raw.stockOutBags ?? raw.stockInBags ??
+          raw.bagQty ?? raw.bags ?? raw.bagCount ?? raw.totalBag ?? raw.totalBags ??
+          raw.movementQty ?? raw.units ?? raw.count ?? raw.amount ?? raw.total ?? 0;
+        const qty = Math.abs(toNum(rawQty, 0));
+        const palletCount = Math.abs(toNum(raw.palletChange ?? raw.palletCount ?? raw.pallets ?? raw.pallet ?? raw.plt ?? raw.noOfPallet ?? raw.palletDelta ?? 0, 0));
+
+        let dateRaw = raw.date || raw.timestamp || raw.txDate || raw.dateTime || raw.datetime || raw.dateOut || raw.stockOutDate || raw.dateStockOut || raw.dateIn || raw.dateStockIn || '';
+        const timePart = String(raw.timeOut || raw.time || raw.txTime || raw.timeout || '').trim();
+        if (dateRaw && timePart && !String(dateRaw).includes(':') && !String(dateRaw).includes('T')) {
+          dateRaw = `${String(dateRaw).trim()} ${timePart}`;
+        }
+        const dt = parseFlexibleDate(dateRaw);
+        const timeMs = dt ? dt.getTime() : 0;
+
+        const rBalQty = raw.runningBalanceQty ?? raw.balanceQty ?? raw.balQty ?? raw.balance ?? raw.afterQty ?? raw.balBag ?? raw.bal ?? raw.endingQty;
+        const rBalPlt = raw.runningBalancePallet ?? raw.balancePallet ?? raw.balPallet ?? raw.balPlt ?? raw.palletBalance ?? raw.afterPallet ?? raw.endingPallet;
+
+        return {
+          id: raw.movementId || raw.id || `tx_${fallbackIdx}_${timeMs}`,
+          type: isIn ? 'IN' : 'OUT',
+          isInitial,
+          dateRaw,
+          dateMs: timeMs,
+          qty,
+          palletCount,
+          runningBalanceQty: rBalQty != null && rBalQty !== '' ? toNum(rBalQty, null) : null,
+          runningBalancePallet: rBalPlt != null && rBalPlt !== '' ? toNum(rBalPlt, null) : null,
+          vehicleNo: String(raw.vehicleNo || raw.lorryNo || raw.lorry || raw.vehicle || raw.truckNo || raw.driver || '').trim(),
+          remark: String(raw.remark || raw.remarks || raw.note || raw.notes || '').trim()
+        };
+      }
+
+      function normalizeTiers(raw, initialQty, initialPallet) {
+        let tiers = [];
+        const src = raw.palletTiers || raw.tiers || raw.palletGroups || null;
+        if (Array.isArray(src) && src.length) {
+          tiers = src.map(t => ({
+            qtyPerPallet: Math.max(0, toNum(t.qtyPerPallet ?? t.unitPerPallet ?? t.bagsPerPallet ?? t.qty ?? 0, 0)),
+            palletCount: Math.max(0, toNum(t.palletCount ?? t.pallets ?? t.noOfPallet ?? t.count ?? 0, 0))
+          })).filter(t => t.qtyPerPallet > 0 && t.palletCount > 0);
+        } else {
+          const candidates = [
+            { q: raw.tier1QtyPerPallet ?? raw.t1Qty ?? raw.unitPerPallet1, p: raw.tier1PalletCount ?? raw.t1Plt ?? raw.noOfPallet1 },
+            { q: raw.tier2QtyPerPallet ?? raw.t2Qty ?? raw.unitPerPallet2, p: raw.tier2PalletCount ?? raw.t2Plt ?? raw.noOfPallet2 },
+            { q: raw.tier3QtyPerPallet ?? raw.t3Qty ?? raw.unitPerPallet3, p: raw.tier3PalletCount ?? raw.t3Plt ?? raw.noOfPallet3 }
+          ];
+          tiers = candidates
+            .map(c => ({ qtyPerPallet: toNum(c.q, 0), palletCount: toNum(c.p, 0) }))
+            .filter(t => t.qtyPerPallet > 0 && t.palletCount > 0);
+        }
+        if (!tiers.length && initialQty > 0 && initialPallet > 0) {
+          tiers.push({ qtyPerPallet: Math.round(initialQty / initialPallet), palletCount: initialPallet });
+        }
+        return tiers.slice(0, 3);
+      }
+
+      /**
+       * MANDATORY: normalizeChronologicalLedger
+       * Sorts initial Stock In first, then ascending date.
+       * Verifies stored runningBalanceQty against chronological recomputation;
+       * if mismatched (e.g. backdated entries), recomputes runningBalanceQty
+       * and runningBalancePallet using tier1BagsPerPallet rule.
+       */
+      function normalizeChronologicalLedger(card) {
+        const rawTxs = Array.isArray(card.transactions) ? card.transactions : [];
+        const tier1BagsPerPallet = (card.tiers && card.tiers[0] && card.tiers[0].qtyPerPallet > 0)
+          ? card.tiers[0].qtyPerPallet
+          : (card.initialPallet > 0 ? Math.ceil(card.initialQty / card.initialPallet) : 1);
+
+        const sorted = rawTxs
+          .map((t, i) => ({ ...t, _idx: i }))
+          .sort((a, b) => {
+            if (a.isInitial !== b.isInitial) return a.isInitial ? -1 : 1;
+            if (a.dateMs !== b.dateMs) return a.dateMs - b.dateMs;
+            return a._idx - b._idx;
+          });
+
+        // Separate non-initial rows to test mismatch cleanly
+        let balQty = toNum(card.initialQty, 0);
+        let balPlt = toNum(card.initialPallet, 0);
+        let mismatch = false;
+        const computed = [];
+
+        for (let i = 0; i < sorted.length; i++) {
+          const tx = { ...sorted[i] };
+          const prevQty = balQty;
+          const prevPlt = balPlt;
+
+          if (tx.isInitial) {
+            if (tx.qty <= 0 && toNum(card.initialQty, 0) > 0) tx.qty = toNum(card.initialQty, 0);
+            if (tx.palletCount <= 0 && toNum(card.initialPallet, 0) > 0) tx.palletCount = toNum(card.initialPallet, 0);
+            balQty = tx.qty > 0 ? tx.qty : toNum(card.initialQty, 0);
+            balPlt = tx.palletCount > 0 ? tx.palletCount : toNum(card.initialPallet, 0);
+          } else if (tx.type === 'IN') {
+            if (tx.qty <= 0 && tx.runningBalanceQty !== null && tx.runningBalanceQty > prevQty) {
+              tx.qty = tx.runningBalanceQty - prevQty;
+            }
+            balQty = balQty + tx.qty;
+            const addPlt = tx.palletCount > 0 ? tx.palletCount : (tx.qty > 0 ? Math.ceil(tx.qty / tier1BagsPerPallet) : 0);
+            balPlt = balPlt + addPlt;
+            if (tx.palletCount <= 0) tx.palletCount = Math.max(0, balPlt - prevPlt);
+          } else {
+            if (tx.qty <= 0 && tx.runningBalanceQty !== null && prevQty > tx.runningBalanceQty) {
+              tx.qty = prevQty - tx.runningBalanceQty;
+            } else if (tx.qty <= 0 && sorted.filter(x => !x.isInitial).length === 1 && toNum(card.balanceQty, 0) >= 0 && prevQty > toNum(card.balanceQty, 0)) {
+              // Single stock-out row fallback using card balanceQty
+              tx.qty = prevQty - toNum(card.balanceQty, 0);
+            }
+            balQty = balQty - tx.qty;
+            balPlt = balQty <= 0 ? 0 : Math.min(prevPlt, Math.ceil(balQty / tier1BagsPerPallet));
+            if (tx.palletCount <= 0) {
+              tx.palletCount = tx.runningBalancePallet !== null
+                ? Math.max(0, prevPlt - tx.runningBalancePallet)
+                : Math.max(0, prevPlt - balPlt);
+            }
+          }
+
+          if (tx.runningBalanceQty !== null && Math.round(tx.runningBalanceQty) !== Math.round(balQty)) {
+            mismatch = true;
+          }
+
+          computed.push({
+            ...tx,
+            _calcBalQty: balQty,
+            _calcBalPlt: balPlt
+          });
+        }
+
+        return computed.map(tx => ({
+          id: tx.id,
+          type: tx.type,
+          isInitial: tx.isInitial,
+          dateRaw: tx.dateRaw,
+          dateMs: tx.dateMs,
+          qty: tx.qty,
+          palletCount: tx.palletCount,
+          runningBalanceQty: (!mismatch && tx.runningBalanceQty !== null) ? tx.runningBalanceQty : tx._calcBalQty,
+          runningBalancePallet: (!mismatch && tx.runningBalancePallet !== null) ? tx.runningBalancePallet : tx._calcBalPlt,
+          vehicleNo: tx.vehicleNo,
+          remark: tx.remark,
+          recomputed: mismatch
+        }));
+      }
+
+      function normalizeStockCard(raw) {
+        const containerNo = String(raw.containerNo || raw.sheetName || raw.tabName || raw.name || '').trim();
+        if (!containerNo) return null;
+
+        const initialQty = toNum(raw.initialQty ?? raw.totalInitialQty ?? raw.totalBags ?? raw.openingQty ?? 0, 0);
+        const initialPallet = toNum(raw.initialPallet ?? raw.totalInitialPallet ?? raw.totalPallets ?? raw.openingPallet ?? 0, 0);
+        const rawTxs = extractTransactionsArray(raw);
+        const transactions = rawTxs.map((t, idx) => normalizeTransaction(t, idx)).filter(Boolean);
+        const tiers = normalizeTiers(raw, initialQty, initialPallet);
+
+        const dateInRaw = raw.dateStockIn || raw.dateIn || raw.stockInDate || raw.receivedDate || raw.received || raw.date || (transactions.find(t => t.isInitial)?.dateRaw) || '';
+        const dateInDt = parseFlexibleDate(dateInRaw);
+
+        const card = {
+          containerNo,
+          supplier: String(raw.supplier || raw.exporter || raw.client || '').trim(),
+          description: String(raw.description || raw.itemProduct || raw.item || raw.product || '').trim(),
+          origin: String(raw.origin || raw.placeOfOrigin || '').trim(),
+          packaging: String(
+            raw.packageWeightKg ?? raw.packaging ?? raw.standardPackaging ?? raw.stdPackaging ?? raw.packagingKg ??
+            raw.weight ?? raw.weightKg ?? raw.unitWeight ?? raw.unitKg ?? raw.bagWeight ??
+            raw.weightPerBag ?? raw.netWeight ?? raw.packWeight ?? raw.pkgWeight ??
+            raw.kg ?? raw.pkg ?? raw.packagingWeight ?? ''
+          ).trim(),
+          size: String(raw.size || raw.sizeCmMm || '').trim(),
+          qtyIn1Bdl: String(raw.qtyIn1Bdl || raw.qtyPerBundle || '').trim(),
+          batchCode: String(raw.sheetRowNo || raw.batchCode || raw.batchNo || raw.codeNo || '').trim(),
+          coldroomZone: String(raw.coldroomZone || raw.coldroom || raw.noColdroom || raw.zone || '').trim(),
+          temp: raw.targetTempCelsius ?? raw.temp ?? raw.temperature ?? raw.tempC ?? '',
+          leftRight: String(raw.leftRight || raw.noLeftRight || raw.position || '').trim(),
+          receivedBy: String(raw.receivedBy || raw.stockReceivedBy || '').trim(),
+          remark: String(raw.stockInRemark ?? raw.remark ?? raw.remarks ?? '').trim(),
+          dateInRaw,
+          dateInMs: dateInDt ? dateInDt.getTime() : 0,
+          initialQty,
+          initialPallet,
+          balanceQty: toNum(raw.balanceQty ?? raw.currentBalanceQty ?? raw.balQty ?? initialQty, initialQty),
+          balancePallet: toNum(raw.balancePallet ?? raw.currentBalancePallet ?? raw.balPallet ?? initialPallet, initialPallet),
+          tiers,
+          transactions
+        };
+
+        // Run chronological normalization and sync final balances if ledger exists
+        const normalizedLedger = normalizeChronologicalLedger(card);
+        card.transactions = normalizedLedger;
+        if (normalizedLedger.length > 0) {
+          const last = normalizedLedger[normalizedLedger.length - 1];
+          if (raw.balanceQty == null && raw.currentBalanceQty == null && raw.balQty == null) {
+            card.balanceQty = last.runningBalanceQty;
+          }
+          if (raw.balancePallet == null && raw.currentBalancePallet == null && raw.balPallet == null) {
+            card.balancePallet = last.runningBalancePallet;
+          }
+        }
+        return card;
+      }
+
+      function rebuildRecentMovements() {
+        const list = [];
+        for (const card of state.stockCards) {
+          for (const tx of card.transactions) {
+            if (tx.isInitial) continue;
+            list.push({
+              containerNo: card.containerNo,
+              type: tx.type,
+              dateRaw: tx.dateRaw,
+              dateMs: tx.dateMs,
+              vehicleNo: tx.vehicleNo,
+              qty: tx.qty,
+              palletCount: tx.palletCount,
+              runningBalanceQty: tx.runningBalanceQty,
+              runningBalancePallet: tx.runningBalancePallet
+            });
+          }
+        }
+        list.sort((a, b) => b.dateMs - a.dateMs);
+        state.recentMovements = list;
+      }
+
+      /* ===================================================================
+         6. PHYSICAL CONTAINER COUNTING RULE
+         =================================================================== */
+      function computeSummaryStats() {
+        const physicalMap = new Map();
+        let activePallets = 0;
+        let activeBags = 0;
+
+        for (const card of state.stockCards) {
+          const isActive = card.balanceQty > 0;
+          if (isActive) {
+            activePallets += toNum(card.balancePallet, 0);
+            activeBags += toNum(card.balanceQty, 0);
+          }
+          const { physicalKey } = getBaseContainerAndIndex(card.containerNo);
+          const prev = physicalMap.get(physicalKey) || false;
+          physicalMap.set(physicalKey, prev || isActive);
+        }
+
+        let activePhysical = 0;
+        let clearedPhysical = 0;
+        for (const isAct of physicalMap.values()) {
+          if (isAct) activePhysical++;
+          else clearedPhysical++;
+        }
+
+        return {
+          totalCards: state.stockCards.length,
+          activeCards: state.stockCards.filter(c => c.balanceQty > 0).length,
+          clearedCards: state.stockCards.filter(c => c.balanceQty <= 0).length,
+          activePhysical,
+          clearedPhysical,
+          totalPhysical: physicalMap.size,
+          activePallets,
+          activeBags
+        };
+      }
+
+      /* ===================================================================
+         7. UI RENDERING HELPERS
+         =================================================================== */
+      const $ = id => document.getElementById(id);
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function copyToClipboard(text, successMsg = 'Copied to clipboard') {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (_) {
+          showToast('Copy failed');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function updateChipGlider(instant = false) {
+        const row = $('summary-chips-row');
+        const glider = $('chip-glider');
+        if (!row || !glider) return;
+        const activeBtn = row.querySelector('.chip.active');
+        if (!activeBtn || activeBtn.offsetWidth === 0) {
+          glider.style.opacity = '0';
+          return;
+        }
+        if (instant) {
+          const prev = glider.style.transition;
+          glider.style.transition = 'none';
+          glider.style.width = `${activeBtn.offsetWidth}px`;
+          glider.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+          glider.style.opacity = '1';
+          void glider.offsetWidth;
+          glider.style.transition = prev;
+        } else {
+          glider.style.width = `${activeBtn.offsetWidth}px`;
+          glider.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+          glider.style.opacity = '1';
+        }
+      }
+
+      function setSyncPillProgress(pct) {
+        const pill = $('header-status-pill');
+        if (!pill) return;
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        pill.style.setProperty('--sync-pct', `${clamped}%`);
+      }
+
+      function updateHeader() {
+        const stats = computeSummaryStats();
+        const titleEl = $('header-title');
+        const subEl = $('header-subtitle');
+
+        if (state.activeTab === 'summary') {
+          titleEl.textContent = 'SOARING PEACE - RENTAL';
+          subEl.textContent = 'SC Pandamaran Coldroom Storage';
+        } else if (state.activeTab === 'cards') {
+          titleEl.textContent = 'Search & Stock Cards';
+          subEl.textContent = `${stats.totalPhysical} containers • ${stats.totalCards} stock cards`;
+        } else {
+          titleEl.textContent = 'Google Sheets Sync';
+          subEl.textContent = `${stats.totalCards} cached stock cards`;
+        }
+
+        const pill = $('header-status-pill');
+        const pillText = $('header-status-text');
+        pill.className = 'status-pill';
+        if (state.syncing) {
+          pill.classList.add('syncing');
+          pillText.textContent = 'Syncing...';
+        } else if (state.lastSyncedAt && state.stockCards.length > 0 && navigator.onLine !== false) {
+          pill.classList.add('live');
+          pillText.textContent = 'Sheet Live';
+        } else {
+          pill.classList.add('offline');
+          pillText.textContent = 'Offline / Not Synced';
+        }
+      }
+
+      function renderContainerCardHtml(card, selectable = false, isSelected = false) {
+        const isActive = card.balanceQty > 0;
+        const zoneHtml = card.coldroomZone
+          ? `<span class="zone-badge">${escapeHtml(card.coldroomZone)}</span>`
+          : '';
+        const statusHtml = isActive
+          ? `<span class="status-badge active">• ACTIVE</span>`
+          : `<span class="status-badge cleared">• CLEARED</span>`;
+        const wt = fmtWeight(card.packaging);
+        const checkHtml = selectable
+          ? `<div class="select-check" aria-hidden="true">${isSelected ? '✓' : ''}</div>`
+          : '';
+
+        return `
+          <article class="container-card ${isSelected ? 'selected' : ''}" data-container-no="${escapeHtml(card.containerNo)}">
+            ${checkHtml}
+            <div class="card-body">
+              <div class="card-top">
+                <div class="code-group">
+                  <span class="container-code">${escapeHtml(card.containerNo)}</span>
+                  ${zoneHtml}
+                </div>
+                ${statusHtml}
+              </div>
+              <div class="item-desc">${escapeHtml(formatItemWithWeight(card))}</div>
+              <div class="item-meta">
+                <span class="supplier">${escapeHtml(card.supplier || '-')}</span>${wt ? ` • ${escapeHtml(wt)}` : ''}
+              </div>
+              <div class="card-metrics">
+                <div class="metric-box">
+                  <div class="label">BAL BAG / BDL</div>
+                  <div class="val">${fmtInt(card.balanceQty)} <span class="dim">/ ${fmtInt(card.initialQty)}</span></div>
+                </div>
+                <div class="metric-box">
+                  <div class="label">PALLETS</div>
+                  <div class="val">${fmtInt(card.balancePallet)} <span class="dim">PLT</span></div>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span>In: <strong class="mono">${escapeHtml(fmtDateShort(card.dateInRaw))}</strong></span>
+                <span style="color:var(--amber-bright);font-weight:700;">View Ledger →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderSummary() {
+        const hasData = state.stockCards.length > 0;
+        $('summary-onboarding').classList.toggle('hidden', hasData);
+        $('summary-content').classList.toggle('hidden', !hasData);
+        if (!hasData) return;
+
+        const stats = computeSummaryStats();
+        const pct = COLDROOM_CAPACITY_PLT > 0 ? Math.min(100, Math.round((stats.activePallets / COLDROOM_CAPACITY_PLT) * 100)) : 0;
+        const rawPct = COLDROOM_CAPACITY_PLT > 0 ? Math.round((stats.activePallets / COLDROOM_CAPACITY_PLT) * 100) : 0;
+        const remaining = COLDROOM_CAPACITY_PLT - stats.activePallets;
+
+        $('kpi-pallets').textContent = fmtInt(stats.activePallets);
+        $('kpi-capacity-label').textContent = `Capacity: ${COLDROOM_CAPACITY_PLT} PLT`;
+        $('kpi-capacity-bar').style.width = `${pct}%`;
+        $('kpi-capacity-bar').classList.toggle('high', rawPct >= 90);
+        $('kpi-capacity-pct').textContent = `${rawPct}% Full`;
+        $('kpi-remaining-space').textContent = remaining >= 0
+          ? `Remaining Space: ${fmtInt(remaining)} PLT`
+          : `Over Capacity: +${fmtInt(Math.abs(remaining))} PLT`;
+        $('kpi-active-containers').textContent = fmtInt(stats.activePhysical);
+        $('kpi-total-cards').textContent = `${fmtInt(stats.totalCards)} stock cards total`;
+        $('kpi-total-bags').textContent = fmtInt(stats.activeBags);
+
+        $('chip-active').textContent = `Active Stock Only (${stats.activeCards})`;
+        $('chip-cleared').textContent = `Cleared / Out (${stats.clearedCards})`;
+        $('chip-all').textContent = `All Containers (${stats.totalCards})`;
+        document.querySelectorAll('#tab-summary .chip').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.filter === state.summaryFilter);
+        });
+        updateChipGlider();
+
+        const q = state.summaryQuery.trim().toLowerCase();
+        const filtered = state.stockCards.filter(card => {
+          if (state.summaryFilter === 'active' && card.balanceQty <= 0) return false;
+          if (state.summaryFilter === 'cleared' && card.balanceQty > 0) return false;
+          if (!q) return true;
+          return [card.containerNo, card.description, card.supplier, card.coldroomZone]
+            .some(f => String(f || '').toLowerCase().includes(q));
+        });
+
+        const sumCountEl = $('summary-filtered-count');
+        if (sumCountEl) sumCountEl.textContent = `${fmtInt(filtered.length)} ${filtered.length === 1 ? 'stock card' : 'stock cards'}`;
+
+        $('summary-list').innerHTML = filtered.length
+          ? filtered.map(c => renderContainerCardHtml(c, false, false)).join('')
+          : `<div class="empty-inline">No containers match the current search or filter.</div>`;
+      }
+
+      function renderCardsTab() {
+        const hasData = state.stockCards.length > 0;
+        $('cards-onboarding').classList.toggle('hidden', hasData);
+        $('cards-content').classList.toggle('hidden', !hasData);
+        if (!hasData) return;
+
+        $('seg-cards').classList.toggle('active', state.cardsSubView === 'cards');
+        $('seg-movements').classList.toggle('active', state.cardsSubView === 'movements');
+        $('subview-cards').classList.toggle('hidden', state.cardsSubView !== 'cards');
+        $('subview-movements').classList.toggle('hidden', state.cardsSubView !== 'movements');
+
+        if (state.cardsSubView === 'cards') {
+          const q = state.cardsQuery.trim().toLowerCase();
+          const filtered = state.stockCards.filter(card => {
+            if (!q) return true;
+            return [card.containerNo, card.description, card.supplier, card.origin, card.coldroomZone]
+              .some(f => String(f || '').toLowerCase().includes(q));
+          });
+
+          $('multiselect-bar').classList.toggle('active-mode', state.multiSelectMode);
+          $('ms-enter-btn').classList.toggle('hidden', state.multiSelectMode);
+          $('ms-actions').classList.toggle('hidden', !state.multiSelectMode);
+          if (state.multiSelectMode) {
+            const count = state.selectedIds.size;
+            $('ms-count').textContent = `${count} selected`;
+            $('ms-print-btn').disabled = count === 0;
+            const allSelected = filtered.length > 0 && filtered.every(c => state.selectedIds.has(c.containerNo));
+            $('ms-toggle-all').textContent = allSelected ? 'Clear' : 'Select All';
+          }
+
+          const cardsCountEl = $('cards-filtered-count');
+          if (cardsCountEl) cardsCountEl.textContent = `${fmtInt(filtered.length)} ${filtered.length === 1 ? 'stock card' : 'stock cards'}`;
+
+          $('cards-list').innerHTML = filtered.length
+            ? filtered.map(c => renderContainerCardHtml(c, state.multiSelectMode, state.selectedIds.has(c.containerNo))).join('')
+            : `<div class="empty-inline">No Stock Cards found.</div>`;
+        } else {
+          const inList = state.recentMovements.filter(m => m.type === 'IN');
+          const outList = state.recentMovements.filter(m => m.type === 'OUT');
+          $('mov-filter-in').textContent = `IN (${inList.length})`;
+          $('mov-filter-out').textContent = `OUT (${outList.length})`;
+          $('mov-filter-in').classList.toggle('active', state.movementType === 'IN');
+          $('mov-filter-out').classList.toggle('active', state.movementType === 'OUT');
+
+          const activeList = (state.movementType === 'IN' ? inList : outList).slice(0, 40);
+          $('movements-list').innerHTML = activeList.length
+            ? activeList.map(m => {
+                const isIn = m.type === 'IN';
+                const sign = isIn ? '+' : '-';
+                const pltSign = isIn ? '+' : '-';
+                return `
+                  <article class="movement-card" data-container-no="${escapeHtml(m.containerNo)}">
+                    <div class="mov-left">
+                      <div class="mov-top">
+                        <span class="container-code" style="font-size:15px;">${escapeHtml(m.containerNo)}</span>
+                        <span class="mov-badge ${isIn ? 'in' : 'out'}">${isIn ? 'IN' : 'OUT'}</span>
+                      </div>
+                      <div class="mov-sub">${escapeHtml(fmtDateTimeDisplay(m.dateRaw))}${m.vehicleNo ? ` • Lorry: <strong class="mono">${escapeHtml(m.vehicleNo)}</strong>` : ''}</div>
+                    </div>
+                    <div class="mov-right">
+                      <div class="mov-qty ${isIn ? 'in' : 'out'}">${sign}${fmtInt(m.qty)}</div>
+                      <div class="mov-plt">${pltSign}${fmtInt(m.palletCount)} PLT • Bal ${fmtInt(m.runningBalanceQty)}</div>
+                    </div>
+                  </article>
+                `;
+              }).join('')
+            : `<div class="empty-inline">No ${escapeHtml(state.movementType)} movement records found.</div>`;
+        }
+      }
+
+      function renderSyncTab() {
+        const online = navigator.onLine !== false;
+        $('sync-network-val').textContent = online ? 'Online' : 'Offline';
+        $('sync-network-val').style.color = online ? 'var(--stock-green-bright)' : 'var(--stock-red-bright)';
+        $('sync-last-time').textContent = state.lastSyncedAt ? fmtDateTimeDisplay(state.lastSyncedAt) : 'Never';
+        $('sync-cards-count').textContent = fmtInt(state.stockCards.length);
+        const totalLedger = state.stockCards.reduce((sum, c) => sum + c.transactions.length, 0);
+        $('sync-ledger-count').textContent = fmtInt(totalLedger);
+
+        const badge = $('sync-card-badge');
+        badge.className = 'status-badge ' + (state.lastSyncedAt && state.stockCards.length > 0 ? 'active' : 'cleared');
+        badge.textContent = state.syncing
+          ? '• SYNCING'
+          : (state.lastSyncedAt && state.stockCards.length > 0 ? '• SHEET LIVE' : '• NOT SYNCED');
+
+        $('btn-sync-now').disabled = state.syncing;
+      }
+
+      function renderAll() {
+        updateHeader();
+        $('tab-summary').classList.toggle('hidden', state.activeTab !== 'summary');
+        $('tab-cards').classList.toggle('hidden', state.activeTab !== 'cards');
+        $('tab-sync').classList.toggle('hidden', state.activeTab !== 'sync');
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+        });
+        renderSummary();
+        renderCardsTab();
+        renderSyncTab();
+      }
+
+      /* ===================================================================
+         8. STOCK CARD LEDGER DETAIL VIEW & COPY TEXT
+         =================================================================== */
+      function buildStockInCopyText(clickedCard) {
+        const target = getBaseContainerAndIndex(clickedCard.containerNo);
+        const targetDay = fmtDayKey(clickedCard.dateInRaw);
+        const targetSupplier = clickedCard.supplier.trim().toUpperCase();
+
+        // Sibling tabs with same physical container no, same supplier, same stock-in day
+        let siblings = state.stockCards.filter(c => {
+          const info = getBaseContainerAndIndex(c.containerNo);
+          return info.physicalKey === target.physicalKey
+            && c.supplier.trim().toUpperCase() === targetSupplier
+            && (!targetDay || fmtDayKey(c.dateInRaw) === targetDay);
+        });
+        if (!siblings.length) siblings = [clickedCard];
+
+        siblings.sort((a, b) => getBaseContainerAndIndex(a.containerNo).tabIndex - getBaseContainerAndIndex(b.containerNo).tabIndex);
+
+        const first = siblings[0];
+        const dt = parseFlexibleDate(first.dateInRaw);
+        const dateHeader = dt
+          ? `${fmtDateSlash(dt)} ${fmtDayName(dt)} ${fmtTime12(dt, true)}`
+          : String(first.dateInRaw || '-');
+
+        const lines = [];
+        lines.push(dateHeader);
+        lines.push(`NO : ${target.physicalKey}`);
+        lines.push(`( ${first.supplier.toUpperCase() || '-'} )`);
+
+        for (const item of siblings) {
+          lines.push('');
+          const wtCompact = fmtWeightCompact(item.packaging);
+          let itemName = String(item.description || 'ITEM').trim().toUpperCase();
+          if (wtCompact && !/\d+(?:\.\d+)?\s*KG\b/i.test(itemName)) {
+            itemName = `${itemName} ${wtCompact}`;
+          }
+          lines.push(itemName);
+          lines.push('');
+
+          let totalPlt = 0;
+          let totalBag = 0;
+          for (const tier of item.tiers) {
+            const pCount = Math.round(tier.palletCount);
+            const qPerPlt = Math.round(tier.qtyPerPallet);
+            const tierTotal = pCount * qPerPlt;
+            totalPlt += pCount;
+            totalBag += tierTotal;
+            if (pCount === 1) {
+              lines.push(`${qPerPlt} BAG X 1 PLT`);
+            } else {
+              lines.push(`${qPerPlt} BAG X ${pCount} PLT ( ${tierTotal} BAG )`);
+            }
+            lines.push('');
+          }
+
+          if (item.tiers.length === 0) {
+            totalPlt = Math.round(item.initialPallet);
+            totalBag = Math.round(item.initialQty);
+          }
+
+          lines.push(`TOTAL = ${totalPlt} PLT ( ${totalBag} BAG )`);
+        }
+
+        return lines.join('\n').trim();
+      }
+
+      function renderDetailView(card) {
+        $('detail-container-code').textContent = card.containerNo;
+        const isActive = card.balanceQty > 0;
+        const pct = card.initialQty > 0 ? Math.max(0, Math.min(100, Math.floor((card.balanceQty / card.initialQty) * 100))) : 0;
+        const tier1Ratio = (card.tiers[0] && card.tiers[0].qtyPerPallet > 0)
+          ? `${fmtInt(card.tiers[0].qtyPerPallet)}/PLT`
+          : (card.initialPallet > 0 ? `${Math.round(card.initialQty / card.initialPallet)}/PLT` : '-');
+
+        const ledgerAsc = normalizeChronologicalLedger(card);
+        const lastOutTx = [...ledgerAsc].reverse().find(t => t.type === 'OUT' && !t.isInitial);
+        const lastOutDate = lastOutTx ? fmtDateShort(lastOutTx.dateRaw) : '-';
+        const receivedDateRaw = card.dateInRaw || (ledgerAsc.find(t => t.isInitial)?.dateRaw) || '';
+
+        // Display newest on top, Initial Stock In at bottom
+        const ledgerDesc = [...ledgerAsc].reverse();
+
+        const chips = [];
+        if (card.origin) chips.push(`<span class="tag-chip">Origin: ${escapeHtml(card.origin)}</span>`);
+        if (card.size) chips.push(`<span class="tag-chip">Size: ${escapeHtml(card.size)}</span>`);
+        const wt = fmtWeight(card.packaging);
+        if (wt) chips.push(`<span class="tag-chip">${escapeHtml(wt)}</span>`);
+        if (card.coldroomZone || card.temp !== '') {
+          const tempStr = card.temp !== '' ? ` • ${card.temp}°C` : '';
+          chips.push(`<span class="tag-chip zone">${escapeHtml((card.coldroomZone || 'Coldroom') + tempStr)}</span>`);
+        }
+        if (card.remark) chips.push(`<span class="tag-chip">Remark: ${escapeHtml(card.remark)}</span>`);
+
+        const ledgerHtml = ledgerDesc.length
+          ? ledgerDesc.map(tx => {
+              const isIn = tx.type === 'IN';
+              const label = tx.isInitial ? 'INITIAL STOCK IN' : (isIn ? 'STOCK IN' : 'STOCK OUT');
+              return `
+                <div class="ledger-row ${isIn ? 'in' : 'out'}">
+                  <div class="ledger-row-top">
+                    <div>
+                      <div class="ledger-type ${isIn ? 'in' : 'out'}">${label}</div>
+                      <div class="ledger-date">${escapeHtml(fmtDateTimeDisplay(tx.dateRaw))}</div>
+                    </div>
+                    <div class="ledger-delta ${isIn ? 'in' : 'out'}">
+                      ${isIn ? '+' : '-'}${fmtInt(tx.qty)} bags
+                      <span class="plt">${tx.palletCount > 0 ? `${isIn ? '+' : '-'}${fmtInt(tx.palletCount)} PLT` : ''}</span>
+                    </div>
+                  </div>
+                  <div class="ledger-bal">RUNNING BAL: ${fmtInt(tx.runningBalanceQty)} bags • ${fmtInt(tx.runningBalancePallet)} PLT</div>
+                  <div class="ledger-foot">
+                    ${tx.vehicleNo ? `<span>Lorry: <strong class="mono">${escapeHtml(tx.vehicleNo)}</strong></span>` : ''}
+                    ${tx.remark ? `<span>Remark: ${escapeHtml(tx.remark)}</span>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')
+          : `<div class="empty-inline">No transaction records in this container ledger.</div>`;
+
+        $('detail-body').innerHTML = `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+              <div style="min-width:0;">
+                <div style="font-size:12px;font-weight:700;color:#38BDF8;">${escapeHtml(card.supplier || '-')}</div>
+                <h2 style="font-size:18px;font-weight:800;margin-top:2px;">${escapeHtml(formatItemWithWeight(card))}</h2>
+              </div>
+              <span class="status-badge ${isActive ? 'active' : 'cleared'}">${isActive ? '• ACTIVE' : '• CLEARED'}</span>
+            </div>
+
+            <div class="meta-tags">${chips.join('')}</div>
+
+            <div class="detail-metrics-grid">
+              <div class="detail-metric">
+                <div class="label">INITIAL QTY</div>
+                <div class="big">${fmtInt(card.initialQty)}</div>
+                <div class="sub">${fmtInt(card.initialPallet)} PLT</div>
+              </div>
+              <div class="detail-metric">
+                <div class="label">CURRENT BAL. QTY</div>
+                <div class="big" style="color:${isActive ? 'var(--stock-green-bright)' : 'var(--stock-red-bright)'};">${fmtInt(card.balanceQty)}</div>
+                <div class="sub">bags / bdl</div>
+              </div>
+              <div class="detail-metric">
+                <div class="label">BAL. PALLET</div>
+                <div class="big" style="color:var(--amber-bright);">${fmtInt(card.balancePallet)}</div>
+                <div class="sub">${escapeHtml(tier1Ratio)}</div>
+              </div>
+            </div>
+
+            <div class="capacity-track" style="margin-top:6px;">
+              <div class="capacity-fill" style="width:${pct}%;background:${isActive ? 'var(--stock-green-bright)' : 'var(--stock-red-bright)'};"></div>
+            </div>
+            <div class="capacity-meta">
+              <span>Remaining Stock: <strong class="mono">${pct}%</strong></span>
+              <span>Received: <strong class="mono">${escapeHtml(fmtDateShort(receivedDateRaw))}</strong> • Last Out: <strong class="mono">${escapeHtml(lastOutDate)}</strong></span>
+            </div>
+          </div>
+
+          <div class="ledger-header">
+            <h3>Transaction Ledger</h3>
+            <span class="mono" style="font-size:12px;color:var(--text-muted);">${ledgerDesc.length} entries</span>
+          </div>
+          <div class="ledger-list">${ledgerHtml}</div>
+        `;
+      }
+
+      let lastSourceRect = null;
+      let lastSourceContainerNo = null;
+
+      function runSharedElementMorph(fromRect, toRect, onDone) {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || !fromRect || !toRect) {
+          if (onDone) onDone();
+          return;
+        }
+        const shell = document.createElement('div');
+        shell.className = 'se-transition-shell';
+        shell.style.top = `${fromRect.top}px`;
+        shell.style.left = `${fromRect.left}px`;
+        shell.style.width = `${fromRect.width}px`;
+        shell.style.height = `${fromRect.height}px`;
+        shell.style.borderRadius = '16px';
+        shell.style.opacity = '1';
+        document.body.appendChild(shell);
+
+        const anim = shell.animate([
+          {
+            top: `${fromRect.top}px`,
+            left: `${fromRect.left}px`,
+            width: `${fromRect.width}px`,
+            height: `${fromRect.height}px`,
+            borderRadius: '16px',
+            opacity: 0.98
+          },
+          {
+            top: `${toRect.top}px`,
+            left: `${toRect.left}px`,
+            width: `${toRect.width}px`,
+            height: `${toRect.height}px`,
+            borderRadius: toRect.width >= window.innerWidth - 4 ? '0px' : '16px',
+            opacity: 0.92
+          }
+        ], {
+          duration: 360,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards'
+        });
+
+        anim.onfinish = () => {
+          shell.remove();
+          if (onDone) onDone();
+        };
+        anim.oncancel = () => {
+          shell.remove();
+          if (onDone) onDone();
+        };
+      }
+
+      async function openDetailView(containerNo, sourceEl = null) {
+        const card = state.stockCards.find(c => c.containerNo === containerNo);
+        if (!card) return;
+        state.detailContainerNo = containerNo;
+        lastSourceContainerNo = containerNo;
+
+        const overlay = $('detail-overlay');
+        renderDetailView(card);
+        overlay.scrollTop = 0;
+        $('fab-copy-btn').classList.remove('fab-hidden');
+        document.body.style.overflow = 'hidden';
+
+        if (sourceEl && typeof sourceEl.getBoundingClientRect === 'function') {
+          const fromRect = sourceEl.getBoundingClientRect();
+          lastSourceRect = fromRect;
+          overlay.classList.remove('hidden', 'se-ready');
+          overlay.classList.add('se-entering');
+          const targetRect = {
+            top: 0,
+            left: 0,
+            width: window.innerWidth,
+            height: window.innerHeight
+          };
+          runSharedElementMorph(fromRect, targetRect, () => {
+            overlay.classList.remove('se-entering');
+            overlay.classList.add('se-ready');
+          });
+          setTimeout(() => {
+            overlay.classList.remove('se-entering');
+            overlay.classList.add('se-ready');
+          }, 120);
+        } else {
+          lastSourceRect = null;
+          overlay.classList.remove('hidden', 'se-entering');
+          overlay.classList.add('se-ready');
+        }
+
+        // Background single-stock-card refresh if online
+        if (navigator.onLine !== false && state.webAppUrl) {
+          refreshSingleStockCard(containerNo);
+        }
+      }
+
+      function closeDetailView() {
+        const overlay = $('detail-overlay');
+        const cNo = state.detailContainerNo || lastSourceContainerNo;
+        state.detailContainerNo = null;
+
+        let targetRect = null;
+        if (cNo) {
+          const escaped = CSS && CSS.escape ? CSS.escape(cNo) : cNo.replace(/"/g, '\"');
+          const cardEl = document.querySelector(`.container-card[data-container-no="${escaped}"], .movement-card[data-container-no="${escaped}"]`);
+          if (cardEl) {
+            const r = cardEl.getBoundingClientRect();
+            if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) {
+              targetRect = r;
+            }
+          }
+        }
+        if (!targetRect && lastSourceRect) targetRect = lastSourceRect;
+
+        overlay.classList.remove('se-ready', 'se-entering');
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+
+        if (targetRect) {
+          runSharedElementMorph(
+            { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight },
+            targetRect
+          );
+        }
+      }
+
+      async function refreshSingleStockCard(containerNo) {
+        try {
+          const base = state.webAppUrl.replace(/\/$/, '');
+          const sep = base.includes('?') ? '&' : '?';
+          const url = `${base}${sep}action=stockcard&containerNo=${encodeURIComponent(containerNo)}`;
+          const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+          const text = await res.text();
+          if (!text.trim().startsWith('{')) return;
+          const json = JSON.parse(text);
+          const rawCard = json.stockCard || json.card || json.container || (Array.isArray(json.containers) && json.containers[0] ? json.containers[0] : null) || (json.data && !Array.isArray(json.data) ? json.data : null) || null;
+          const topTxs = extractTransactionsArray(json);
+
+          const diagEl = $('sync-diag-detail');
+          if (diagEl) {
+            const topKeys = Object.keys(json);
+            const cardKeys = rawCard && typeof rawCard === 'object' ? Object.keys(rawCard) : [];
+            const txSampleKeys = topTxs[0] && typeof topTxs[0] === 'object' ? Object.keys(topTxs[0]) : (rawCard && extractTransactionsArray(rawCard)[0] ? Object.keys(extractTransactionsArray(rawCard)[0]) : []);
+            diagEl.textContent = `stockcard(${containerNo})\nTop keys: ${topKeys.join(', ')}\nCard keys: ${cardKeys.join(', ')}\nTx keys: ${txSampleKeys.join(', ')}\nExtracted tx count: ${topTxs.length || (rawCard ? extractTransactionsArray(rawCard).length : 0)}`;
+          }
+
+          let updated = null;
+          if (rawCard && typeof rawCard === 'object') {
+            const merged = { ...rawCard };
+            if (extractTransactionsArray(merged).length === 0 && topTxs.length > 0) {
+              merged.transactions = topTxs;
+            }
+            updated = normalizeStockCard(merged);
+          } else if (topTxs.length > 0) {
+            const existing = state.stockCards.find(c => c.containerNo === containerNo);
+            if (existing) {
+              const txs = topTxs.map((t, i) => normalizeTransaction(t, i)).filter(Boolean);
+              updated = { ...existing, transactions: txs };
+              updated.transactions = normalizeChronologicalLedger(updated);
+            }
+          }
+
+          if (!updated) return;
+          const idx = state.stockCards.findIndex(c => c.containerNo === containerNo);
+          if (idx >= 0) state.stockCards[idx] = updated;
+          rebuildRecentMovements();
+          if (state.detailContainerNo === containerNo) {
+            renderDetailView(updated);
+          }
+          renderAll();
+          await saveCache({
+            lastSyncedAt: state.lastSyncedAt || new Date().toISOString(),
+            stockCards: state.stockCards
+          });
+        } catch (_) {
+          // Silent background refresh failure keeps cached view intact
+        }
+      }
+
+      /* ===================================================================
+         9. PRINT / PDF A4 GENERATOR
+         =================================================================== */
+      function fmtDatePdf(d) {
+        const dt = parseFlexibleDate(d);
+        if (!dt) return '-';
+        const dd = String(dt.getDate()).padStart(2, '0');
+        return `${dd} ${MONTHS_SHORT[dt.getMonth()]} ${dt.getFullYear()}`;
+      }
+
+      function buildPrintPageHtml(card, pageRows, pageNum, totalPages, openingQtyCarry, openingPltCarry) {
+        const isFirstPage = pageNum === 1;
+        const tiers = [0, 1, 2].map(i => card.tiers[i] || null);
+        const formulaParts = card.tiers
+          .slice(0, 3)
+          .filter(t => t.qtyPerPallet > 0 && t.palletCount > 0)
+          .map(t => `(${t.qtyPerPallet} × ${t.palletCount})`);
+        const formulaStr = formulaParts.join(' + ');
+
+        const rawBatch = String(card.batchCode || '').trim();
+        const batchCode = (rawBatch && !/^\d+$/.test(rawBatch) && rawBatch.toUpperCase() !== card.containerNo.toUpperCase())
+          ? rawBatch : '';
+
+        const zoneParts = String(card.coldroomZone || '').split('•').map(s => s.trim());
+        const coldroomNo = zoneParts[0] || '';
+        const leftRightNo = zoneParts[1] || card.leftRight || '';
+        const tempText = (card.temp !== '' && card.temp !== null && card.temp !== undefined) ? `${card.temp} °C` : '';
+
+        const rowsHtml = [];
+        // Opening row (exact StockCardPdfPrinter.kt format)
+        rowsHtml.push(`
+          <tr class="print-ledger-row opening">
+            <td class="center">-</td>
+            <td class="center">${escapeHtml(isFirstPage ? fmtDatePdf(card.dateInRaw) : 'CONTINUED')}</td>
+            <td class="center"></td>
+            <td class="center">-</td>
+            <td class="center">OPENING</td>
+            <td class="center"></td>
+            <td class="center">${fmtInt(openingQtyCarry)}</td>
+            <td class="center">${fmtInt(openingPltCarry)}</td>
+          </tr>
+        `);
+
+        for (let i = 0; i < PRINT_ROWS_PER_PAGE; i++) {
+          const item = pageRows[i];
+          const rowNo = (pageNum - 1) * PRINT_ROWS_PER_PAGE + i + 1;
+          if (!item) {
+            rowsHtml.push(`
+              <tr class="print-ledger-row">
+                <td class="center">${rowNo}</td>
+                <td class="center"></td>
+                <td class="center"></td>
+                <td class="center"></td>
+                <td class="center"></td>
+                <td class="center"></td>
+                <td class="center"></td>
+                <td class="center"></td>
+              </tr>
+            `);
+          } else {
+            const qtyText = item.type === 'IN' ? `+${fmtInt(item.qty)}` : fmtInt(item.qty);
+            const lorryText = item.vehicleNo || (item.type === 'IN' ? 'STOCK IN' : '');
+            rowsHtml.push(`
+              <tr class="print-ledger-row">
+                <td class="center">${rowNo}</td>
+                <td class="center">${escapeHtml(fmtDatePdf(item.dateRaw))}</td>
+                <td class="center">${escapeHtml(fmtDayName(item.dateRaw))}</td>
+                <td class="center">${escapeHtml(fmtTime12(item.dateRaw, false))}</td>
+                <td class="center">${escapeHtml(lorryText)}</td>
+                <td class="center">${qtyText}</td>
+                <td class="center">${fmtInt(item.runningBalanceQty)}</td>
+                <td class="center">${fmtInt(item.runningBalancePallet)}</td>
+              </tr>
+            `);
+          }
+        }
+
+        return `
+          <div class="print-page">
+            <div class="print-header" style="justify-content:center;border-bottom:none;margin-bottom:6px;">
+              <div class="print-title" style="text-align:center;font-size:16px;font-weight:900;letter-spacing:0.03em;">PDM RENTAL - SOARING PEACE</div>
+            </div>
+
+            <div class="print-section-bar" style="text-align:center;background:#E7EBEF;margin-top:0;">STOCK IN COLDROOM RECORD</div>
+            <table class="print-table">
+              <tbody>
+                <tr>
+                  <td class="lbl" style="width:20.5%;">DATE STOCK IN</td>
+                  <td style="width:20%;">${escapeHtml(fmtDatePdf(card.dateInRaw))}</td>
+                  <td class="lbl" style="width:29.7%;">EXPORTER</td>
+                  <td style="width:29.8%;">${escapeHtml(card.supplier || '')}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">CONTAINER NO</td>
+                  <td style="font-weight:800;">${escapeHtml(card.containerNo)}</td>
+                  <td class="lbl">BATCH / CODE NO</td>
+                  <td>${escapeHtml(batchCode)}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">ITEM PRODUCT</td>
+                  <td colspan="3" style="font-weight:700;">${escapeHtml(formatItemWithWeight(card))}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">PLACE OF ORIGIN</td>
+                  <td>${escapeHtml(card.origin || '')}</td>
+                  <td class="lbl">PACKAGING</td>
+                  <td>${escapeHtml(fmtWeight(card.packaging) || '')}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">SIZE CM-MM</td>
+                  <td>${escapeHtml(card.size || '')}</td>
+                  <td class="lbl">QTY IN 1 BDL</td>
+                  <td>${escapeHtml(card.qtyIn1Bdl || '')}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <table class="print-table" style="margin-top:7px;">
+              <thead>
+                <tr>
+                  <th style="width:20.5%;background:#E7EBEF;text-align:left;">PALLET GROUP</th>
+                  <th style="width:20%;background:#E7EBEF;text-align:left;">UNIT / PALLET</th>
+                  <th style="width:29.7%;background:#E7EBEF;text-align:left;">NO. OF PALLET</th>
+                  <th style="width:29.8%;background:#E7EBEF;text-align:left;">TOTAL BAG/CTN</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tiers.map(t => `
+                  <tr>
+                    <td>(QTY/PLT)</td>
+                    <td>${t && t.qtyPerPallet > 0 && t.palletCount > 0 ? escapeHtml(String(t.qtyPerPallet)) : ''}</td>
+                    <td>${t && t.qtyPerPallet > 0 && t.palletCount > 0 ? escapeHtml(String(t.palletCount)) : ''}</td>
+                    <td>${t && t.qtyPerPallet > 0 && t.palletCount > 0 ? fmtInt(t.qtyPerPallet * t.palletCount) : ''}</td>
+                  </tr>
+                `).join('')}
+                <tr style="font-weight:800;">
+                  <td>TOTAL</td>
+                  <td style="font-weight:400;font-size:9px;">${escapeHtml(formulaStr)}</td>
+                  <td>${fmtInt(card.initialPallet)}</td>
+                  <td>${fmtInt(card.initialQty)}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <table class="print-table">
+              <tbody>
+                <tr>
+                  <td class="lbl" style="width:20.5%;border-top:none;">NO. COLDROOM</td>
+                  <td style="width:20%;border-top:none;">${escapeHtml(coldroomNo)}</td>
+                  <td class="lbl" style="width:29.7%;border-top:none;">TEMP. °C</td>
+                  <td style="width:29.8%;border-top:none;">${escapeHtml(tempText)}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">NO. LEFT / RIGHT</td>
+                  <td>${escapeHtml(leftRightNo)}</td>
+                  <td class="lbl">STOCK RECEIVED BY</td>
+                  <td>${escapeHtml(card.receivedBy || '')}</td>
+                </tr>
+                <tr>
+                  <td class="lbl">REMARK</td>
+                  <td colspan="3">${escapeHtml(card.remark || '')}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="text-align:center;font-weight:800;font-size:10.5px;padding:6px 0 4px;">STOCK OUT RECORD FROM COLDROOM</div>
+            <table class="print-table">
+              <thead>
+                <tr>
+                  <th style="width:4.9%;background:#E7EBEF;">NO.</th>
+                  <th style="width:15.7%;background:#E7EBEF;font-size:8.6px;">DATE STOCK OUT</th>
+                  <th style="width:10.8%;background:#E7EBEF;">DAY</th>
+                  <th style="width:9.2%;background:#E7EBEF;">TIME OUT</th>
+                  <th style="width:16.2%;background:#E7EBEF;">LORRY NO.</th>
+                  <th style="width:13.5%;background:#E7EBEF;font-size:8.8px;">STOCK OUT<br>(BAG/CTN)</th>
+                  <th style="width:17.1%;background:#E7EBEF;font-size:8.8px;">BALANCE<br>(BAG/CTN)</th>
+                  <th style="width:12.6%;background:#E7EBEF;font-size:8.8px;">PALLET<br>BALANCE</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml.join('')}
+              </tbody>
+            </table>
+            ${totalPages > 1 ? `<div style="text-align:right;font-size:9.5px;margin-top:6px;">Page ${pageNum} / ${totalPages}</div>` : ''}
+          </div>
+        `;
+      }
+
+      function printStockCards(cards, docTitle) {
+        if (!cards || !cards.length) return;
+        const pagesHtml = [];
+
+        for (const card of cards) {
+          const normalized = normalizeChronologicalLedger(card);
+          const ledgerRows = normalized.filter(tx => !tx.isInitial);
+          const totalPages = Math.max(1, Math.ceil(ledgerRows.length / PRINT_ROWS_PER_PAGE));
+          let runningQtyCarry = card.initialQty;
+          let runningPltCarry = card.initialPallet;
+
+          for (let p = 0; p < totalPages; p++) {
+            const slice = ledgerRows.slice(p * PRINT_ROWS_PER_PAGE, (p + 1) * PRINT_ROWS_PER_PAGE);
+            pagesHtml.push(buildPrintPageHtml(card, slice, p + 1, totalPages, runningQtyCarry, runningPltCarry));
+            if (slice.length > 0) {
+              const last = slice[slice.length - 1];
+              runningQtyCarry = last.runningBalanceQty;
+              runningPltCarry = last.runningBalancePallet;
+            }
+          }
+        }
+
+        const fullHtml = pagesHtml.join('');
+        $('print-area').innerHTML = fullHtml;
+        lastPrintHtml = fullHtml;
+        lastPrintTitle = docTitle;
+
+        // Show clean in-page A4 preview modal so user can always inspect/print/download
+        // even inside preview iframes that restrict window.print()
+        $('print-preview-title').textContent = docTitle;
+        $('print-preview-content').innerHTML = fullHtml;
+        $('modal-print-preview').classList.remove('hidden');
+
+        // Also style preview tables cleanly inside modal
+        applyPreviewTableInlineStyles($('print-preview-content'));
+      }
+
+      let lastPrintHtml = '';
+      let lastPrintTitle = 'PDM Rental - SOARING PEACE';
+
+      function getStandalonePrintDoc(bodyHtml, title) {
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>${escapeHtml(title)}</title>
+<style>
+  @page { size: A4 portrait; margin: 8mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; font-family: Arial, Helvetica, sans-serif; color: #000; background: #fff; font-size: 10.5px; }
+  .no-print { text-align: right; margin-bottom: 10px; }
+  .no-print button { padding: 10px 18px; font-weight: 700; background: #F59E0B; color: #0A1926; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .print-page { width: 100%; page-break-after: always; break-after: page; margin-bottom: 16px; }
+  .print-page:last-child { page-break-after: auto; break-after: auto; }
+  .print-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #000; padding-bottom: 4px; margin-bottom: 6px; }
+  .print-title { font-size: 16px; font-weight: 900; letter-spacing: 0.04em; }
+  .print-page-num { font-size: 10.5px; font-weight: 700; }
+  .print-section-bar { background: #E5E7EB; border: 1px solid #000; border-bottom: none; padding: 3px 6px; font-weight: 800; font-size: 10px; text-transform: uppercase; margin-top: 6px; }
+  .print-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .print-table th, .print-table td { border: 1px solid #000; padding: 3px 5px; font-size: 10px; vertical-align: middle; word-wrap: break-word; }
+  .print-table th { background: #F3F4F6; font-weight: 800; text-align: center; }
+  .print-table .lbl { background: #F3F4F6; font-weight: 700; font-size: 9.5px; }
+  .print-table .num-cell { text-align: right; font-variant-numeric: tabular-nums; }
+  .print-table .center { text-align: center; font-variant-numeric: tabular-nums; }
+  .print-ledger-row td { height: 22px; padding: 2px 4px; font-size: 10px; }
+  .print-ledger-row.opening td { background: #F9FAFB; font-weight: 700; }
+  @media print { .no-print { display: none !important; } body { padding: 0; } }
+</style>
+</head>
+<body>
+<div class="no-print"><button onclick="window.print()">Print / Save PDF</button></div>
+${bodyHtml}
+<script>window.addEventListener('load', () => { setTimeout(() => { try { window.print(); } catch(e){} }, 250); });<\/script>
+</body>
+</html>`;
+      }
+
+      function applyPreviewTableInlineStyles(root) {
+        if (!root) return;
+        root.querySelectorAll('.print-page').forEach(el => {
+          el.style.marginBottom = '18px';
+          el.style.fontFamily = 'Arial, Helvetica, sans-serif';
+          el.style.color = '#000';
+        });
+        root.querySelectorAll('.print-header').forEach(el => {
+          el.style.display = 'flex';
+          el.style.justifyContent = 'space-between';
+          el.style.alignItems = 'flex-end';
+          el.style.borderBottom = '2px solid #000';
+          el.style.paddingBottom = '4px';
+          el.style.marginBottom = '6px';
+        });
+        root.querySelectorAll('.print-title').forEach(el => {
+          el.style.fontSize = '15px';
+          el.style.fontWeight = '900';
+        });
+        root.querySelectorAll('.print-section-bar').forEach(el => {
+          el.style.background = '#E5E7EB';
+          el.style.border = '1px solid #000';
+          el.style.borderBottom = 'none';
+          el.style.padding = '3px 6px';
+          el.style.fontWeight = '800';
+          el.style.fontSize = '10px';
+          el.style.marginTop = '6px';
+        });
+        root.querySelectorAll('.print-table').forEach(t => {
+          t.style.width = '100%';
+          t.style.borderCollapse = 'collapse';
+          t.style.tableLayout = 'fixed';
+        });
+        root.querySelectorAll('.print-table th, .print-table td').forEach(cell => {
+          cell.style.border = '1px solid #000';
+          cell.style.padding = '3px 4px';
+          cell.style.fontSize = '10px';
+          cell.style.verticalAlign = 'middle';
+          cell.style.color = '#000';
+        });
+        root.querySelectorAll('.print-table th, .print-table .lbl').forEach(cell => {
+          cell.style.background = '#F3F4F6';
+          cell.style.fontWeight = '700';
+        });
+        root.querySelectorAll('.print-table .center').forEach(c => c.style.textAlign = 'center');
+        root.querySelectorAll('.print-table .num-cell').forEach(c => c.style.textAlign = 'right');
+      }
+
+      /* ===================================================================
+         10. GOOGLE APPS SCRIPT SYNC ENGINE (PAGINATED + TIMEOUT)
+         =================================================================== */
+      async function fetchWithTimeout(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, {
+            method: 'GET',
+            redirect: 'follow',
+            signal: controller.signal
+          });
+          return res;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function runSync() {
+        const rawUrl = (state.webAppUrl || DEFAULT_APPS_SCRIPT_URL).trim();
+        const errEl = $('sync-error-banner');
+        const progWrap = $('sync-progress-wrap');
+        const progText = $('sync-progress-text');
+        const progBar = $('sync-progress-bar');
+
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+
+        if (!rawUrl || !rawUrl.startsWith('https://') || !rawUrl.includes('/exec')) {
+          errEl.textContent = 'Invalid URL. Please enter a Google Apps Script Web App URL starting with https:// and ending with /exec.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        state.webAppUrl = rawUrl;
+        safeSetLS(STORAGE_KEYS.URL, rawUrl);
+
+        state.syncing = true;
+        setSyncPillProgress(18);
+        renderAll();
+        progWrap.classList.remove('hidden');
+        progText.textContent = 'Connecting to Google Sheets...';
+        progBar.style.width = '5%';
+
+        const collected = [];
+        let offset = 0;
+        let total = 0;
+        let page = 0;
+
+        try {
+          while (page < SYNC_MAX_PAGES) {
+            page++;
+            const sep = rawUrl.includes('?') ? '&' : '?';
+            const endpoint = `${rawUrl}${sep}action=tabs&offset=${offset}&limit=${SYNC_LIMIT}`;
+
+            const res = await fetchWithTimeout(endpoint, SYNC_TIMEOUT_MS);
+            if (!res.ok) {
+              throw new Error(`Server returned HTTP error ${res.status}. Ensure the URL is correct and the Web App is deployed.`);
+            }
+
+            const bodyText = await res.text();
+            const trimmed = bodyText.trim();
+            if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) {
+              throw new Error('Response was not valid JSON (possibly a Google HTML page or lock timeout). Ensure Web App deployment access is set to "Anyone".');
+            }
+
+            let json;
+            try {
+              json = JSON.parse(trimmed);
+            } catch (_) {
+              throw new Error('Failed to parse JSON response from Google Apps Script.');
+            }
+
+            if (json.ok === false) {
+              throw new Error(json.error || 'An error was returned by Google Apps Script.');
+            }
+
+            const batch = Array.isArray(json)
+              ? json
+              : (json.tabs || json.stockCards || json.containers || json.data || []);
+
+            if (page === 1) {
+              const diagTabsEl = $('sync-diag-tabs');
+              if (diagTabsEl) {
+                const topKeys = Array.isArray(json) ? ['(Array)'] : Object.keys(json);
+                const sample = batch[0] && typeof batch[0] === 'object' ? Object.keys(batch[0]) : [];
+                diagTabsEl.textContent = `tabs(page 1)\nTop keys: ${topKeys.join(', ')}\nSample card keys: ${sample.join(', ')}\nBatch length: ${batch.length}\nSample weight/pkg values: ${JSON.stringify(batch[0] ? { packaging: batch[0].packaging, standardPackaging: batch[0].standardPackaging, weight: batch[0].weight, unitWeight: batch[0].unitWeight, bagWeight: batch[0].bagWeight, weightKg: batch[0].weightKg } : {})}`;
+              }
+            }
+
+            if (typeof json.total === 'number' && json.total > 0) total = json.total;
+            else if (typeof json.totalTabs === 'number' && json.totalTabs > 0) total = json.totalTabs;
+
+            for (const item of batch) {
+              const card = normalizeStockCard(item);
+              if (card) collected.push(card);
+            }
+
+            // Capture top-level `movements` (exact Code.gs key) & `recentMovements` and attach to matching container card
+            const topMovs = !Array.isArray(json)
+              ? (Array.isArray(json.movements) ? json.movements : (Array.isArray(json.recentMovements) ? json.recentMovements : []))
+              : [];
+            if (topMovs.length > 0) {
+              const grouped = new Map();
+              for (const mv of topMovs) {
+                const cNo = String(mv.containerNo || mv.sheetName || mv.tabName || '').trim().toUpperCase();
+                if (!cNo) continue;
+                if (!grouped.has(cNo)) grouped.set(cNo, []);
+                grouped.get(cNo).push(mv);
+              }
+              for (const [cNo, rawList] of grouped.entries()) {
+                const match = collected.find(c => c.containerNo.toUpperCase() === cNo);
+                if (!match) continue;
+                const normList = rawList.map((m, idx) => normalizeTransaction(m, idx)).filter(Boolean);
+                if (normList.length > 0) {
+                  match.transactions = normList;
+                  match.transactions = normalizeChronologicalLedger(match);
+                }
+              }
+            }
+
+            offset += batch.length;
+            const totalDisplay = total > 0 ? total : collected.length;
+            progText.textContent = `Reading Stock Card tabs (${collected.length} / ${totalDisplay} tabs)...`;
+            const pct = total > 0 ? Math.min(98, Math.round((collected.length / total) * 100)) : Math.min(95, page * 12);
+            progBar.style.width = `${pct}%`;
+            setSyncPillProgress(Math.max(18, pct));
+
+            const hasMore = json.hasMore === true && batch.length > 0;
+            if (!hasMore) break;
+          }
+
+          // Deduplicate by containerNo preserving latest
+          const map = new Map();
+          for (const c of collected) map.set(c.containerNo, c);
+          state.stockCards = Array.from(map.values());
+          state.lastSyncedAt = new Date().toISOString();
+          rebuildRecentMovements();
+
+          await saveCache({
+            lastSyncedAt: state.lastSyncedAt,
+            stockCards: state.stockCards
+          });
+
+          progBar.style.width = '100%';
+          setSyncPillProgress(100);
+          progText.textContent = `Done! Successfully synced ${state.stockCards.length} Stock Cards.`;
+          showToast(`Synced ${state.stockCards.length} stock cards`);
+        } catch (err) {
+          const isAbort = err && err.name === 'AbortError';
+          const msg = isAbort
+            ? 'Connection timed out (120 seconds). Please check your internet connection and tap Sync Now again.'
+            : (err && err.message ? err.message : 'Failed to connect to the Google Apps Script Web App.');
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+          progWrap.classList.add('hidden');
+        } finally {
+          setTimeout(() => {
+            state.syncing = false;
+            setSyncPillProgress(0);
+            renderAll();
+          }, 260);
+        }
+      }
+
+      /* ===================================================================
+         11. THEME TOGGLE & EVENT WIRING
+         =================================================================== */
+      function applyTheme(theme) {
+        const clean = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', clean);
+        safeSetLS(STORAGE_KEYS.THEME, clean);
+        $('theme-icon-sun').classList.toggle('hidden', clean === 'light');
+        $('theme-icon-moon').classList.toggle('hidden', clean === 'dark');
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function bindEvents() {
+        // Theme (Circular Reveal from exact click spot via View Transitions API)
+        $('theme-toggle').addEventListener('click', e => {
+          const curr = document.documentElement.getAttribute('data-theme');
+          const next = curr === 'dark' ? 'light' : 'dark';
+          const btnRect = e.currentTarget.getBoundingClientRect();
+          const x = e.clientX || (btnRect.left + btnRect.width / 2);
+          const y = e.clientY || (btnRect.top + btnRect.height / 2);
+          const endRadius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+          );
+          const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!document.startViewTransition || reduced) {
+            applyTheme(next);
+            return;
+          }
+          const transition = document.startViewTransition(() => {
+            applyTheme(next);
+          });
+          transition.ready.then(() => {
+            document.documentElement.animate(
+              {
+                clipPath: [
+                  `circle(0px at ${x}px ${y}px)`,
+                  `circle(${endRadius}px at ${x}px ${y}px)`
+                ]
+              },
+              {
+                duration: 520,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                pseudoElement: '::view-transition-new(root)'
+              }
+            );
+          }).catch(() => {});
+        });
+
+        // Header pill -> Sync tab
+        $('header-status-pill').addEventListener('click', () => switchTab('sync'));
+        $('go-sync-from-summary').addEventListener('click', () => switchTab('sync'));
+        $('go-sync-from-cards').addEventListener('click', () => switchTab('sync'));
+
+        // Bottom Nav
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Summary search & chips
+        $('summary-search').addEventListener('input', e => {
+          state.summaryQuery = e.target.value;
+          $('summary-search-clear').classList.toggle('hidden', !state.summaryQuery);
+          renderSummary();
+        });
+        $('summary-search-clear').addEventListener('click', () => {
+          state.summaryQuery = '';
+          $('summary-search').value = '';
+          $('summary-search-clear').classList.add('hidden');
+          renderSummary();
+        });
+        document.querySelectorAll('#tab-summary .chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            state.summaryFilter = chip.dataset.filter;
+            renderSummary();
+          });
+        });
+
+        // Summary card click
+        $('summary-list').addEventListener('click', e => {
+          const card = e.target.closest('.container-card');
+          if (!card) return;
+          openDetailView(card.dataset.containerNo, card);
+        });
+
+        // Stock Cards segmented control
+        $('seg-cards').addEventListener('click', () => {
+          state.cardsSubView = 'cards';
+          renderCardsTab();
+        });
+        $('seg-movements').addEventListener('click', () => {
+          state.cardsSubView = 'movements';
+          renderCardsTab();
+        });
+
+        // Cards search
+        $('cards-search').addEventListener('input', e => {
+          state.cardsQuery = e.target.value;
+          $('cards-search-clear').classList.toggle('hidden', !state.cardsQuery);
+          renderCardsTab();
+        });
+        $('cards-search-clear').addEventListener('click', () => {
+          state.cardsQuery = '';
+          $('cards-search').value = '';
+          $('cards-search-clear').classList.add('hidden');
+          renderCardsTab();
+        });
+
+        // Multi-select
+        $('ms-enter-btn').addEventListener('click', () => {
+          state.multiSelectMode = true;
+          state.selectedIds.clear();
+          renderCardsTab();
+        });
+        $('ms-close-btn').addEventListener('click', () => {
+          state.multiSelectMode = false;
+          state.selectedIds.clear();
+          renderCardsTab();
+        });
+        $('ms-toggle-all').addEventListener('click', () => {
+          const q = state.cardsQuery.trim().toLowerCase();
+          const filtered = state.stockCards.filter(card => !q || [card.containerNo, card.description, card.supplier, card.origin, card.coldroomZone].some(f => String(f || '').toLowerCase().includes(q)));
+          const allSelected = filtered.length > 0 && filtered.every(c => state.selectedIds.has(c.containerNo));
+          if (allSelected) {
+            state.selectedIds.clear();
+          } else {
+            filtered.forEach(c => state.selectedIds.add(c.containerNo));
+          }
+          renderCardsTab();
+        });
+        $('ms-print-btn').addEventListener('click', () => {
+          const selectedCards = state.stockCards.filter(c => state.selectedIds.has(c.containerNo));
+          if (selectedCards.length) {
+            printStockCards(selectedCards, 'PDM Rental - SOARING PEACE');
+          }
+        });
+
+        // Cards list click
+        $('cards-list').addEventListener('click', e => {
+          const cardEl = e.target.closest('.container-card');
+          if (!cardEl) return;
+          const no = cardEl.dataset.containerNo;
+          if (state.multiSelectMode) {
+            if (state.selectedIds.has(no)) state.selectedIds.delete(no);
+            else state.selectedIds.add(no);
+            renderCardsTab();
+          } else {
+            openDetailView(no, cardEl);
+          }
+        });
+
+        // Movements exclusive IN/OUT toggle
+        $('mov-filter-in').addEventListener('click', () => {
+          state.movementType = 'IN';
+          renderCardsTab();
+        });
+        $('mov-filter-out').addEventListener('click', () => {
+          state.movementType = 'OUT';
+          renderCardsTab();
+        });
+        $('movements-list').addEventListener('click', e => {
+          const cardEl = e.target.closest('.movement-card');
+          if (!cardEl) return;
+          openDetailView(cardEl.dataset.containerNo, cardEl);
+        });
+
+        // Detail View
+        $('detail-back-btn').addEventListener('click', closeDetailView);
+        $('detail-print-btn').addEventListener('click', () => {
+          const card = state.stockCards.find(c => c.containerNo === state.detailContainerNo);
+          if (card) {
+            printStockCards([card], `${card.containerNo} - SOARING PEACE`);
+          }
+        });
+        $('fab-copy-btn').addEventListener('click', () => {
+          const card = state.stockCards.find(c => c.containerNo === state.detailContainerNo);
+          if (!card) return;
+          const txt = buildStockInCopyText(card);
+          copyToClipboard(txt, 'Copied Stock In text');
+        });
+        $('detail-overlay').addEventListener('scroll', e => {
+          const st = e.currentTarget.scrollTop;
+          $('fab-copy-btn').classList.toggle('fab-hidden', st >= 24);
+        }, { passive: true });
+
+        // Sync tab actions
+        $('btn-sync-now').addEventListener('click', runSync);
+
+        // Print Preview Modal
+        const closePrintModal = () => $('modal-print-preview').classList.add('hidden');
+        $('modal-print-close').addEventListener('click', closePrintModal);
+        $('modal-print-now').addEventListener('click', () => {
+          const prevTitle = document.title;
+          document.title = lastPrintTitle;
+          const restore = () => {
+            document.title = prevTitle;
+            window.removeEventListener('afterprint', restore);
+          };
+          window.addEventListener('afterprint', restore);
+          try { window.print(); } catch (_) {
+            showToast('Printing is blocked in this preview — try Download HTML Sheet');
+          }
+          setTimeout(restore, 1500);
+        });
+        $('modal-print-popup').addEventListener('click', () => {
+          const docHtml = getStandalonePrintDoc(lastPrintHtml, lastPrintTitle);
+          const win = window.open('', '_blank');
+          if (!win) {
+            showToast('Popup was blocked by the browser — use Download HTML Sheet');
+            return;
+          }
+          win.document.open();
+          win.document.write(docHtml);
+          win.document.close();
+        });
+        $('modal-print-download').addEventListener('click', () => {
+          const docHtml = getStandalonePrintDoc(lastPrintHtml, lastPrintTitle);
+          const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${lastPrintTitle.replace(/[^A-Za-z0-9\-_ ]+/g, '_')}.html`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('HTML Stock Card downloaded — open it and press Ctrl+P to save PDF');
+        });
+
+        // Clear Cache Modal
+        const closeConfirmModal = () => $('modal-confirm').classList.add('hidden');
+        $('btn-clear-cache').addEventListener('click', () => $('modal-confirm').classList.remove('hidden'));
+        $('modal-confirm-close').addEventListener('click', closeConfirmModal);
+        $('modal-confirm-cancel').addEventListener('click', closeConfirmModal);
+        $('modal-confirm-yes').addEventListener('click', async () => {
+          closeConfirmModal();
+          await clearCache();
+          state.stockCards = [];
+          state.recentMovements = [];
+          state.lastSyncedAt = null;
+          state.selectedIds.clear();
+          state.multiSelectMode = false;
+          $('sync-progress-wrap').classList.add('hidden');
+          renderAll();
+          showToast('Local cache cleared');
+        });
+
+        window.addEventListener('online', updateHeader);
+        window.addEventListener('offline', updateHeader);
+        window.addEventListener('resize', () => updateChipGlider(true));
+      }
+
+      /* ===================================================================
+         12. INITIALIZATION
+         =================================================================== */
+      async function init() {
+        applyTheme(safeGetLS(STORAGE_KEYS.THEME) || 'dark');
+        state.webAppUrl = DEFAULT_APPS_SCRIPT_URL;
+
+        bindEvents();
+
+        const cached = await loadCache();
+        if (cached && Array.isArray(cached.stockCards) && cached.stockCards.length > 0) {
+          state.stockCards = cached.stockCards.map(normalizeStockCard).filter(Boolean);
+          state.lastSyncedAt = cached.lastSyncedAt || null;
+          rebuildRecentMovements();
+        }
+        renderAll();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
