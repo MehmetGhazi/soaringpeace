@@ -746,11 +746,13 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: var(--radius-pill);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .status-badge.active {
@@ -2882,7 +2884,7 @@ function jsonOut_(obj) {
               </div>
               <div class="item-desc">${escapeHtml(formatItemWithWeight(card))}</div>
               <div class="item-meta">
-                <span class="supplier">${escapeHtml(card.supplier || '-')}</span>${wt ? ` • ${escapeHtml(wt)}` : ''}
+                <span class="supplier">${escapeHtml(card.supplier || '-')}</span>
               </div>
               <div class="card-metrics">
                 <div class="metric-box">
@@ -3138,8 +3140,7 @@ function jsonOut_(obj) {
         const chips = [];
         if (card.origin) chips.push(`<span class="tag-chip">Origin: ${escapeHtml(card.origin)}</span>`);
         if (card.size) chips.push(`<span class="tag-chip">Size: ${escapeHtml(card.size)}</span>`);
-        const wt = fmtWeight(card.packaging);
-        if (wt) chips.push(`<span class="tag-chip">${escapeHtml(wt)}</span>`);
+        // KG unit is already displayed directly on the item title
         if (card.coldroomZone || card.temp !== '') {
           const tempStr = card.temp !== '' ? ` • ${card.temp}°C` : '';
           chips.push(`<span class="tag-chip zone">${escapeHtml((card.coldroomZone || 'Coldroom') + tempStr)}</span>`);
@@ -3174,13 +3175,11 @@ function jsonOut_(obj) {
 
         $('detail-body').innerHTML = `
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-              <div style="min-width:0;">
-                <div style="font-size:12px;font-weight:700;color:#38BDF8;">${escapeHtml(card.supplier || '-')}</div>
-                <h2 style="font-size:18px;font-weight:800;margin-top:2px;">${escapeHtml(formatItemWithWeight(card))}</h2>
-              </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;">
+              <div style="font-size:12px;font-weight:700;color:#38BDF8;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(card.supplier || '-')}</div>
               <span class="status-badge ${isActive ? 'active' : 'cleared'}">${isActive ? '• ACTIVE' : '• CLEARED'}</span>
             </div>
+            <h2 style="font-size:17px;font-weight:800;line-height:1.3;word-break:break-word;">${escapeHtml(formatItemWithWeight(card))}</h2>
 
             <div class="meta-tags">${chips.join('')}</div>
 
@@ -3191,7 +3190,7 @@ function jsonOut_(obj) {
                 <div class="sub">${fmtInt(card.initialPallet)} PLT</div>
               </div>
               <div class="detail-metric">
-                <div class="label">CURRENT BAL. QTY</div>
+                <div class="label">BALANCE QTY</div>
                 <div class="big" style="color:${isActive ? 'var(--stock-green-bright)' : 'var(--stock-red-bright)'};">${fmtInt(card.balanceQty)}</div>
                 <div class="sub">bags / bdl</div>
               </div>
