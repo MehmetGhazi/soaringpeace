@@ -2755,11 +2755,11 @@ function jsonOut_(obj) {
         const list = [];
         for (const card of state.stockCards) {
           for (const tx of card.transactions) {
-            if (tx.isInitial) continue;
             list.push({
               containerNo: card.containerNo,
               type: tx.type,
-              dateRaw: tx.dateRaw,
+              isInitial: tx.isInitial,
+              dateRaw: tx.dateRaw || tx.dateMs,
               dateMs: tx.dateMs,
               vehicleNo: tx.vehicleNo,
               qty: tx.qty,
@@ -3055,7 +3055,8 @@ function jsonOut_(obj) {
             ? activeList.map(m => {
                 const isIn = m.type === 'IN';
                 const sign = isIn ? '+' : '-';
-                const pltSign = isIn ? '+' : '-';
+                const pltText = m.palletCount > 0 ? `${isIn ? '+' : '-'}${fmtInt(m.palletCount)} PLT` : '0 PLT';
+                const dateLabel = fmtDateTimeDisplay(m.dateRaw || m.dateMs);
                 return `
                   <article class="movement-card" data-container-no="${escapeHtml(m.containerNo)}">
                     <div class="mov-left">
@@ -3063,11 +3064,11 @@ function jsonOut_(obj) {
                         <span class="container-code" style="font-size:15px;">${escapeHtml(m.containerNo)}</span>
                         <span class="mov-badge ${isIn ? 'in' : 'out'}">${isIn ? 'IN' : 'OUT'}</span>
                       </div>
-                      <div class="mov-sub">${escapeHtml(fmtDateTimeDisplay(m.dateRaw))}${m.vehicleNo ? ` • Lorry: <strong class="mono">${escapeHtml(m.vehicleNo)}</strong>` : ''}</div>
+                      <div class="mov-sub">${escapeHtml(dateLabel)}${m.vehicleNo ? ` • Lorry: <strong class="mono">${escapeHtml(m.vehicleNo)}</strong>` : ''}</div>
                     </div>
                     <div class="mov-right">
                       <div class="mov-qty ${isIn ? 'in' : 'out'}">${sign}${fmtInt(m.qty)}</div>
-                      <div class="mov-plt">${pltSign}${fmtInt(m.palletCount)} PLT • Bal ${fmtInt(m.runningBalanceQty)}</div>
+                      <div class="mov-plt">${pltText} • Bal ${fmtInt(m.runningBalanceQty)}</div>
                     </div>
                   </article>
                 `;
