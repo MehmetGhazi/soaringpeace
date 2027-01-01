@@ -748,6 +748,18 @@
       color: #0369A1;
       background: rgba(2, 132, 199, 0.12);
     }
+    .zone-badge.zone-red,
+    .tag-chip.zone.zone-red {
+      background: rgba(185, 28, 28, 0.22);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #FCA5A5;
+    }
+    html[data-theme="light"] .zone-badge.zone-red,
+    html[data-theme="light"] .tag-chip.zone.zone-red {
+      background: rgba(185, 28, 28, 0.12);
+      border-color: rgba(185, 28, 28, 0.42);
+      color: #B91C1C;
+    }
 
     .status-badge {
       display: inline-flex;
@@ -2369,6 +2381,18 @@ function jsonOut_(obj) {
         return w ? w.replace(/\s+KG$/i, 'KG') : '';
       }
 
+      const RED_COLDROOM_ZONES = new Set(['CR-1', 'CR-2-1', 'CR-5', 'CR-6']);
+
+      function isRedColdroomZone(zoneStr) {
+        if (!zoneStr) return false;
+        const raw = String(zoneStr).toUpperCase().trim();
+        const base = raw.split('•')[0].trim();
+        if (RED_COLDROOM_ZONES.has(base)) return true;
+        // Also match if zone text starts with e.g. "CR-1 " or "CR-2-1 "
+        const firstToken = base.split(/\s+/)[0];
+        return RED_COLDROOM_ZONES.has(firstToken);
+      }
+
       function formatItemWithWeight(card) {
         const base = String((card && card.description) || '-').trim();
         if (!card || !card.packaging) return base;
@@ -2914,7 +2938,7 @@ function jsonOut_(obj) {
       function renderContainerCardHtml(card, selectable = false, isSelected = false) {
         const isActive = card.balanceQty > 0;
         const zoneHtml = card.coldroomZone
-          ? `<span class="zone-badge">${escapeHtml(card.coldroomZone)}</span>`
+          ? `<span class="zone-badge${isRedColdroomZone(card.coldroomZone) ? ' zone-red' : ''}">${escapeHtml(card.coldroomZone)}</span>`
           : '';
         const statusHtml = isActive
           ? `<span class="status-badge active">• ACTIVE</span>`
@@ -2950,7 +2974,7 @@ function jsonOut_(obj) {
                 </div>
               </div>
               <div class="card-footer">
-                <span>In: <strong class="mono">${escapeHtml(fmtDateShort(card.dateInRaw))}</strong></span>
+                <span>In: <strong class="mono">${escapeHtml(fmtDateShort(card.dateInRaw || (card.transactions.find(t => t.isInitial)?.dateRaw) || ''))}</strong></span>
                 <span style="color:var(--amber-bright);font-weight:700;">View Ledger →</span>
               </div>
             </div>
@@ -3197,7 +3221,7 @@ function jsonOut_(obj) {
         // KG unit is already displayed directly on the item title
         if (card.coldroomZone || card.temp !== '') {
           const tempStr = card.temp !== '' ? ` • ${card.temp}°C` : '';
-          chips.push(`<span class="tag-chip zone">${escapeHtml((card.coldroomZone || 'Coldroom') + tempStr)}</span>`);
+          chips.push(`<span class="tag-chip zone${isRedColdroomZone(card.coldroomZone) ? ' zone-red' : ''}">${escapeHtml((card.coldroomZone || 'Coldroom') + tempStr)}</span>`);
         }
         if (card.remark) chips.push(`<span class="tag-chip">Remark: ${escapeHtml(card.remark)}</span>`);
 
