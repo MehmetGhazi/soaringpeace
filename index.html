@@ -1030,19 +1030,43 @@
     /* =====================================================================
        6. DETAIL VIEW: STOCK CARD LEDGER
        ===================================================================== */
+    html.detail-open,
+    body.detail-open {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+      height: 100% !important;
+      touch-action: none;
+    }
+
     .detail-overlay {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
       z-index: 60;
       background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: pan-y;
+    }
+
+    .detail-scroll-area {
+      flex: 1 1 auto;
       overflow-y: auto;
-      padding-bottom: 96px;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      overscroll-behavior-y: contain;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
 
     .detail-topbar {
-      position: sticky;
-      top: 0;
+      flex: 0 0 auto;
+      position: relative;
       z-index: 65;
       background: var(--header-bg);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -1596,16 +1620,16 @@
       will-change: transform, width, height, top, left, border-radius, opacity;
       overflow: hidden;
     }
-    .detail-overlay.se-entering #detail-body,
+    .detail-overlay.se-entering .detail-scroll-area,
     .detail-overlay.se-entering .detail-topbar {
       opacity: 0;
       transform: translateY(14px);
     }
-    #detail-body,
+    .detail-scroll-area,
     .detail-topbar {
       transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .detail-overlay.se-ready #detail-body,
+    .detail-overlay.se-ready .detail-scroll-area,
     .detail-overlay.se-ready .detail-topbar {
       opacity: 1;
       transform: translateY(0);
@@ -2033,7 +2057,9 @@
       </div>
     </div>
 
-    <div class="container" style="padding-top:14px;" id="detail-body"></div>
+    <div class="detail-scroll-area" id="detail-scroll-area">
+      <div class="container" style="padding-top:14px;" id="detail-body"></div>
+    </div>
 
     <button type="button" class="fab-copy" id="fab-copy-btn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -3194,6 +3220,7 @@ function jsonOut_(obj) {
       }
 
       let lastSourceRect = null;
+      let savedMainScrollY = 0;
       let lastSourceContainerNo = null;
 
       function runSharedElementMorph(fromRect, toRect, onDone) {
@@ -3245,17 +3272,24 @@ function jsonOut_(obj) {
         };
       }
 
-      async function openDetailView(containerNo, sourceEl = null) {
+      async function openDetailView(containerNo, sourceEl = null, fromHistory = false) {
         const card = state.stockCards.find(c => c.containerNo === containerNo);
         if (!card) return;
         state.detailContainerNo = containerNo;
         lastSourceContainerNo = containerNo;
 
+        savedMainScrollY = window.scrollY || window.pageYOffset || 0;
         const overlay = $('detail-overlay');
+        const scrollArea = $('detail-scroll-area');
         renderDetailView(card);
-        overlay.scrollTop = 0;
+        if (scrollArea) scrollArea.scrollTop = 0;
         $('fab-copy-btn').classList.remove('fab-hidden');
+        document.documentElement.classList.add('detail-open');
+        document.body.classList.add('detail-open');
         document.body.style.overflow = 'hidden';
+        if (!fromHistory) {
+          pushHistoryState({ spView: 'detail', containerNo }, `#card-${encodeURIComponent(containerNo)}`);
+        }
 
         if (sourceEl && typeof sourceEl.getBoundingClientRect === 'function') {
           const fromRect = sourceEl.getBoundingClientRect();
@@ -3308,7 +3342,10 @@ function jsonOut_(obj) {
 
         overlay.classList.remove('se-ready', 'se-entering');
         overlay.classList.add('hidden');
+        document.documentElement.classList.remove('detail-open');
+        document.body.classList.remove('detail-open');
         document.body.style.overflow = '';
+        window.scrollTo(0, savedMainScrollY);
 
         if (targetRect) {
           runSharedElementMorph(
@@ -3591,6 +3628,7 @@ function jsonOut_(obj) {
         $('print-preview-title').textContent = docTitle;
         $('print-preview-content').innerHTML = fullHtml;
         $('modal-print-preview').classList.remove('hidden');
+        pushHistoryState({ spView: 'print', containerNo: state.detailContainerNo || null }, '#print-preview');
 
         // Also style preview tables cleanly inside modal
         applyPreviewTableInlineStyles($('print-preview-content'));
@@ -3860,7 +3898,18 @@ ${bodyHtml}
         $('theme-icon-moon').classList.toggle('hidden', clean === 'dark');
       }
 
-      function switchTab(tab) {
+      function pushHistoryState(obj, hash) {
+        try {
+          if (window.history && window.history.pushState) {
+            window.history.pushState(obj, '', hash || window.location.pathname + window.location.search);
+          }
+        } catch (_) {}
+      }
+
+      function switchTab(tab, fromHistory = false) {
+        if (state.activeTab !== tab && !fromHistory) {
+          pushHistoryState({ spView: 'tab', tab }, `#tab-${tab}`);
+        }
         state.activeTab = tab;
         renderAll();
         window.scrollTo({ top: 0, behavior: 'auto' });
@@ -4021,7 +4070,15 @@ ${bodyHtml}
         });
 
         // Detail View
-        $('detail-back-btn').addEventListener('click', closeDetailView);
+        $('detail-back-btn').addEventListener('click', () => {
+          try {
+            if (window.history.state && window.history.state.spView === 'detail') {
+              window.history.back();
+              return;
+            }
+          } catch (_) {}
+          closeDetailView();
+        });
         $('detail-print-btn').addEventListener('click', () => {
           const card = state.stockCards.find(c => c.containerNo === state.detailContainerNo);
           if (card) {
@@ -4034,7 +4091,7 @@ ${bodyHtml}
           const txt = buildStockInCopyText(card);
           copyToClipboard(txt, 'Copied Stock In text');
         });
-        $('detail-overlay').addEventListener('scroll', e => {
+        $('detail-scroll-area').addEventListener('scroll', e => {
           const st = e.currentTarget.scrollTop;
           $('fab-copy-btn').classList.toggle('fab-hidden', st >= 24);
         }, { passive: true });
@@ -4043,7 +4100,15 @@ ${bodyHtml}
         $('btn-sync-now').addEventListener('click', runSync);
 
         // Print Preview Modal
-        const closePrintModal = () => $('modal-print-preview').classList.add('hidden');
+        const closePrintModal = () => {
+          try {
+            if (window.history.state && window.history.state.spView === 'print') {
+              window.history.back();
+              return;
+            }
+          } catch (_) {}
+          $('modal-print-preview').classList.add('hidden');
+        };
         $('modal-print-close').addEventListener('click', closePrintModal);
         $('modal-print-now').addEventListener('click', () => {
           const prevTitle = document.title;
@@ -4103,6 +4168,38 @@ ${bodyHtml}
 
         window.addEventListener('online', updateHeader);
         window.addEventListener('offline', updateHeader);
+
+        // Mobile swipe-back / browser Back button support
+        window.addEventListener('popstate', e => {
+          const printModal = $('modal-print-preview');
+          if (printModal && !printModal.classList.contains('hidden')) {
+            printModal.classList.add('hidden');
+            return;
+          }
+          const confirmModal = $('modal-confirm');
+          if (confirmModal && !confirmModal.classList.contains('hidden')) {
+            confirmModal.classList.add('hidden');
+            return;
+          }
+          const st = e.state;
+          if (state.detailContainerNo && (!st || st.spView !== 'detail')) {
+            closeDetailView();
+            return;
+          }
+          if (st && st.spView === 'detail' && st.containerNo) {
+            if (state.detailContainerNo !== st.containerNo) {
+              openDetailView(st.containerNo, null, true);
+            }
+            return;
+          }
+          if (st && st.spView === 'tab' && st.tab) {
+            switchTab(st.tab, true);
+            return;
+          }
+          if (state.activeTab !== 'summary') {
+            switchTab('summary', true);
+          }
+        });
         window.addEventListener('resize', () => updateChipGlider(true));
       }
 
@@ -4121,6 +4218,11 @@ ${bodyHtml}
           state.lastSyncedAt = cached.lastSyncedAt || null;
           rebuildRecentMovements();
         }
+        try {
+          if (window.history && window.history.replaceState && !window.history.state) {
+            window.history.replaceState({ spView: 'tab', tab: 'summary' }, '', window.location.pathname + window.location.search);
+          }
+        } catch (_) {}
         renderAll();
       }
 
